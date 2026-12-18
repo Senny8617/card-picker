@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="刷卡小幫手" />
+  <title>信用卡回饋試算小幫手</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --warning: #d97706;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 600px; margin-inline: auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 10px; border: 1px solid var(--border); background: var(--card-bg); border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--muted); }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .panel { background: var(--card-bg); padding: 16px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { padding: 5px 11px; background: #eef2ff; color: var(--primary); border-radius: 20px; font-size: 0.82rem; cursor: pointer; border: none; font-weight: 500; }
+    .chip:hover { background: #e0e7ff; }
+    .btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 8px; }
+    .result-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #fff; }
+    .result-card.best { border: 2px solid var(--success); background: #f0fdf4; }
+    .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-name { font-weight: 700; font-size: 1.05rem; }
+    .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; background: var(--success); color: #fff; font-weight: 600; }
+    .reward-amount { font-size: 1.25rem; font-weight: 800; color: var(--success); }
+    .cap-tag { display: inline-block; margin-top: 6px; padding: 4px 8px; background: #fef3c7; color: #92400e; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    .special-tip { margin-top: 8px; padding: 8px 10px; background: #e0f2fe; border-left: 3px solid #0284c7; color: #0369a1; border-radius: 6px; font-size: 0.82rem; font-weight: 600; line-height: 1.45; }
+    .ask-box { background: #fff7ed; border: 1.5px solid #fb923c; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+    .ask-title { font-size: 0.9rem; font-weight: 700; color: #9a3412; margin-bottom: 8px; }
+    .ask-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ask-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #fdba74; background: #fff; color: #c2410c; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
+    .ask-btn:hover { background: #ffedd5; }
+    .meta { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+    .warn { color: var(--warning); font-weight: 600; }
+    .hidden { display: none; }
+    .hint-box { font-size: 0.85rem; color: var(--primary); background: #eef2ff; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; }
+    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; min-height: 300px; }
+  </style>
+</head>
+<body>
+
+  <h1>
+    <span>💳 刷卡回饋試算</span>
+  </h1>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('query')">查詢試算</button>
+    <button class="tab-btn" onclick="switchTab('config')">編輯卡片規則 (JSON)</button>
+  </div>
+
+  <!-- 查詢分頁 -->
+  <div id="tab-query">
+    <div class="panel">
+      <div class="field">
+        <label>消費類別 / 商家關鍵字（可留空，只選支付方式）</label>
+        <input type="text" id="categoryInput" placeholder="例如：巨蛋吃飯、ChatGPT、寶雅、SUICA、KTV、全盈+PAY..." oninput="calculate()" />
+        <div class="chips" id="quickChips"></div>
+      </div>
+
+      <div class="field">
+        <label>預計支付方式</label>
+        <select id="paymentInput" onchange="calculate()">
+          <option value="不限">不限 / 都可以</option>
+          <option value="實體刷">實體刷卡 / 感應</option>
+          <option value="Apple Pay">Apple Pay / Google Pay</option>
+          <option value="LINE Pay">LINE Pay</option>
+          <option value="台新 Pay">台新 Pay</option>
+          <option value="街口支付">街口支付</option>
+          <option value="全支付">全支付</option>
+          <option value="全盈+PAY">全盈+PAY</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>消費金額（新台幣元）</label>
+        <input type="number" id="amountInput" value="100" min="1" oninput="calculate()" />
+      </div>
+    </div>
+
+    <div id="askBoxContainer"></div>
+    <div id="modeHint"></div>
+    <div id="resultsContainer"></div>
+  </div>
+
+  <!-- 規則編輯分頁 -->
+  <div id="tab-config" class="hidden">
+    <div class="panel">
+      <p class="meta" style="margin-top:0;">
+        修改下方 JSON 即可更新你的信用卡清單與上限規則。資料儲存在瀏覽器本機。
+      </p>
+      <textarea id="jsonEditor"></textarea>
+      <button class="btn" onclick="saveConfig()">儲存並套用規則</button>
+      <button class="btn btn-outline" onclick="resetConfig()">還原預設（永豐＋星展＋台新完整Richart）</button>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_CARDS = [
+      {
+        card_id: "sinopac_daway",
+        name: "永豐 DAWAY卡",
+        base_rate: 0.005,
+        rules: [
+          {
+            id: "linepay",
+            general_payment: true,
+            categories: ["一般", "餐飲", "超商", "購物", "LINE Pay"],
+            payments: ["LINE Pay"],
+            base_part_rate: 0.005,
+            bonus_rate: 0.015,
+            bonus_spend_cap: 20000,
+            exclusions: [],
+            cap_text: "加碼 1.5% 上限可刷 20,000 元（約 300 元回饋），基礎 0.5% 無上限",
+            note: "綁定 LINE Pay 享 2% 回饋（0.5% 基礎 + 1.5% 加碼）"
+          }
+        ]
+      },
+      {
+        card_id: "sinopac_55688",
+        name: "永豐 55688卡",
+        base_rate: 0.01,
+        rules: [
+          {
+            id: "train_hsr",
+            categories: ["台鐵", "臺鐵", "高鐵", "火車", "交通"],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.03,
+            bonus_spend_cap: 6666,
+            exclusions: [],
+            cap_text: "加碼 3% 上限可刷 6,666 元（約 200 元回饋），基礎 1% 無上限",
+            note: "台鐵 / 高鐵享 4% 回饋（1% 基礎 + 3% 加碼）"
+          }
+        ]
+      },
+      {
+        card_id: "sinopac_cash",
+        name: "永豐 現金回饋JCB卡",
+        base_rate: 0.01,
+        rules: [
+          {
+            id: "online",
+            categories: ["網購", "蝦皮", "momo", "PChome", "淘寶", "Amazon", "酷澎", "Coupang"],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.03,
+            bonus_spend_cap: 10000,
+            exclusions: [],
+            cap_text: "加碼 3% 上限可刷 10,000 元（300 元回饋），基礎 1% 無上限",
+            note: "指定網購享 4% 回饋（1% 基礎 + 3% 加碼）"
+          },
+          {
+            id: "dept",
+            categories: ["百貨", "漢神巨蛋", "巨蛋", "漢神百貨", "漢神", "遠東SOGO", "SOGO", "遠東百貨", "遠百"],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.03,
+            bonus_spend_cap: 10000,
+            exclusions: ["壽司郎", "海底撈"],
+            cap_text: "加碼 3% 上限可刷 10,000 元（300 元回饋），基礎 1% 無上限",
+            note: "指定百貨享 4% 回饋（獨立發票餐廳如壽司郎、海底撈除外）"
+          },
+          {
+            id: "pxpay_plus",
+            general_payment: true,
+            categories: ["全支付", "全部", "一般", "餐飲", "超商", "超市", "購物"],
+            payments: ["全支付"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.03,
+            bonus_spend_cap: 10000,
+            exclusions: ["繳費", "水電", "瓦斯", "稅", "規費"],
+            cap_text: "加碼 3% 上限可刷 10,000 元（300 元回饋），基礎 1% 無上限",
+            note: "使用全支付享 4% 回饋（繳費除外）"
+          }
+        ]
+      },
+      {
+        card_id: "dbs_eco_minimal",
+        name: "星展 極簡永續卡",
+        base_rate: 0.01,
+        rules: [
+          {
+            id: "overseas_regions",
+            categories: ["日本", "韓國", "泰國", "新加坡", "美洲", "海外", "旅遊"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.04,
+            bonus_spend_cap: 15000,
+            exclusions: [],
+            cap_text: "加碼 4% 上限可刷 15,000 元（約 600 元回饋），需當地消費；基礎 1% 無上限",
+            note: "日本/韓國/泰國/新加坡/美洲享 5% 回饋（需當地消費）"
+          }
+        ]
+      },
+      {
+        card_id: "dbs_legend",
+        name: "星展 傳說卡",
+        base_rate: 0.01,
+        rules: [
+          {
+            id: "legend_channels",
+            categories: [
+              "App Store", "Google Play", "應用程式商店",
+              "Garena", "GASH", "MyCard", "Nintendo", "PlayStation", "Steam", "巴哈姆特", "遊戲",
+              "Logitech", "NOVA", "三創生活園區", "三創", "3C",
+              "寬宏售票", "KKTIX", "年代售票", "拓元售票", "售票",
+              "Animate", "野獸國", "POPMART", "鼎美玩具", "KHTOY", "TOYSNAP", "東海模型", "動漫", "潮玩",
+              "YouTube Premium", "Netflix", "Disney+", "Twitch", "TikTok", "串流",
+              "Catchplay", "KKTV", "LiTV", "影音",
+              "Spotify", "KKBOX", "音樂",
+              "蝦皮", "淘寶", "Uber Eats", "foodpanda", "外送",
+              "麥當勞", "肯德基", "摩斯漢堡", "拿坡里", "PizzaHut", "Pizza Hut", "速食"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.09,
+            bonus_spend_cap: 5555,
+            exclusions: [],
+            cap_text: "通路 10% 上限可刷 5,555 元（基礎 1%）",
+            note: "指定娛樂/影音/生活補給通路享 10% 回饋（含基礎 1%）"
+          }
+        ]
+      },
+      {
+        card_id: "taishin_richart",
+        name: "台新 Richart卡",
+        base_rate: 0.003,
+        rules: [
+          {
+            id: "richart_chill_10_party",
+            categories: [
+              "詹記麻辣火鍋", "詹記", "萬客什鍋", "海底撈", "屋馬燒肉", "屋馬", "茶六燒肉堂", "茶六",
+              "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna共樂遊", "BRUN不然", "CAFE ACME",
+              "The Antipodean", "貳樓", "樂子 the Diner", "樂子", "Fake Sober", "Draft Land",
+              "臺虎精釀", "啜飲室", "ABV系列", "ABV", "Bar TCRC", "Bar Home", "Phowa", "MOONROCK",
+              "台灣代駕", "Motodomo", "愛車管家"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.10,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－歡聚微醺 最高 10%（需切換方案）",
+            note: "Chill刷指定火鍋/燒肉/早午餐/酒吧/代駕等享最高 10% 回饋",
+            tip_keywords: ["海底撈"],
+            special_tip: "發票抬頭提醒：若在巨蛋／百貨內吃海底撈，切【Chill刷】最高 10% 會比大筆刷高出很多！"
+          },
+          {
+            id: "richart_chill_10_drink",
+            categories: ["50嵐", "得正", "五桐號", "龜記", "UG TEA", "叮哥茶飲", "叮哥", "CAFE!N", "%Arabica", "COMPOSE COFFEE", "飲料", "咖啡"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.10,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－日常續命 最高 10%（需切換方案）",
+            note: "Chill刷指定手搖飲/咖啡享最高 10% 回饋"
+          },
+          {
+            id: "richart_chill_5_date",
+            categories: ["饗饗", "INPARADISE", "NAGOMI"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－約會犒賞 最高 5%（需切換方案）",
+            note: "饗饗 INPARADISE / NAGOMI 享最高 5% 回饋"
+          },
+          {
+            id: "richart_chill_5_kpop",
+            categories: ["WEVERSE", "K-MONSTAR", "微樂客", "五大唱片", "仙女樹", "FANME", "NOL", "追星", "專輯"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－應援追星 最高 5%（需切換方案）",
+            note: "WEVERSE / K-MONSTAR / 微樂客 / 五大唱片 / 仙女樹 / FANME / NOL 享最高 5%"
+          },
+          {
+            id: "richart_chill_5_ent",
+            categories: ["巴哈姆特", "BOOKWALKER", "Animate", "樂天KOBO", "KOBO", "Readmoo", "讀墨", "Netflix", "Disney+", "愛爾達"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－熬夜追更 最高 5%（需切換方案）",
+            note: "巴哈姆特 / BOOKWALKER / Animate / KOBO / 讀墨 / Netflix / Disney+ / 愛爾達享最高 5%"
+          },
+          {
+            id: "richart_chill_5_pinkoi",
+            categories: ["Pinkoi"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－數位外掛 最高 5%（10/1起新增，需切換方案）",
+            note: "Pinkoi 享最高 5% 回饋"
+          },
+          {
+            id: "richart_chill_5_health",
+            categories: ["好好生醫", "POPCARE", "好在乎", "營養師輕食", "VITABOX", "MYPROTEIN", "UrMart", "優馬選品", "保健"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－營養補給 最高 5%（需切換方案）",
+            note: "指定營養補給品牌享最高 5% 回饋"
+          },
+          {
+            id: "richart_chill_5_gym",
+            categories: ["Anytime Fitness", "健身工廠", "World Gym", "超核心", "Hypercore", "KX PILATES", "虎鐵健身", "皮拉提斯", "17FIT", "健身"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－體態養成 最高 5%（需切換方案）",
+            note: "指定健身房 / 皮拉提斯享最高 5% 回饋"
+          },
+          {
+            id: "richart_chill_5_sport",
+            categories: ["Adidas", "New Balance", "PUMA", "Onitsuka Tiger", "Nike", "HOKA", "Salomon", "lululemon", "運動"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－運動品牌 最高 5%（需切換方案）",
+            note: "指定運動品牌享最高 5% 回饋"
+          },
+          {
+            id: "richart_chill_33_digital",
+            categories: ["Apple 直營", "Apple官網", "Studio A", "DJI", "Insta360", "GoPro", "蝦皮", "淘寶", "酷澎", "Uber Eats"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷－數位外掛 最高 3.3%（需切換方案）",
+            note: "Apple直營/Studio A/DJI/蝦皮/淘寶/酷澎/Uber Eats 享最高 3.3%"
+          },
+          {
+            id: "richart_pay_38",
+            general_payment: true,
+            categories: [
+              "台新Pay", "台新 Pay", "台新Pay+", "全家", "7-11", "711", "新光三越", "Richart Mart",
+              "康是美", "IKEA", "NET", "台灣Pay", "TWQR", "神腦", "燦坤", "全國電子", "麥當勞",
+              "美廉社", "大樹藥局", "LAWSON", "BicCamera", "GS25", "DAISO", "日本", "韓國"
+            ],
+            payments: ["台新 Pay"],
+            base_part_rate: 0.038,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: ["繳稅", "繳費"],
+            cap_text: "方案：Pay著刷 3.8%（台新Pay/台新Pay+；日韓免1.5%手續費）",
+            note: "台新Pay / 台新Pay+ 綁定支付享 3.8% 回饋"
+          },
+          {
+            id: "richart_pay_line_23",
+            general_payment: true,
+            categories: ["LINE Pay", "全盈+PAY", "全盈", "一般", "餐飲", "購物"],
+            payments: ["LINE Pay", "全盈+PAY"],
+            base_part_rate: 0.023,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: ["四大超商", "全家", "7-11", "萊爾富", "OK", "繳稅", "繳費"],
+            cap_text: "方案：Pay著刷 2.3%（LINE Pay / 全盈+PAY，四大超商與繳稅費不回饋）",
+            note: "LINE Pay / 全盈+PAY 享 2.3% 回饋（排除四大超商與繳稅費）"
+          },
+          {
+            id: "richart_dining",
+            categories: [
+              "吃飯", "餐飲", "餐廳", "全臺餐飲", "王品瘋Pay", "王品", "壽司郎", "巨蛋壽司郎",
+              "外送", "Uber Eats", "foodpanda", "購票", "售票", "拓元", "KKTIX", "年代", "寬宏", "OPENTIX", "FunNow",
+              "飯店", "晶華", "雲朗", "萬豪", "煙波", "老爺", "福華", "漢來", "君悅", "高雄洲際", "勤美洲際", "礁溪寒沐",
+              "KTV", "錢櫃", "好樂迪", "ONCOR", "sing!go", "享溫馨"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：好饗刷 3.3%（需切換方案；不含餐券/住宿券）",
+            note: "全臺餐飲 / 外送 / 購票 / 指定飯店 / 指定KTV 享 3.3% 回饋",
+            tip_keywords: ["壽司郎"],
+            special_tip: "發票抬頭提醒：巨蛋裡的壽司郎發票是開「壽司郎」而非巨蛋百貨，請務必切換為【好饗刷 3.3%】，不要切大筆刷！"
+          },
+          {
+            id: "richart_dept",
+            categories: [
+              "百貨", "outlet", "新光三越", "skm pay", "遠東百貨", "遠百", "遠東SOGO", "SOGO",
+              "漢神巨蛋", "巨蛋", "漢神百貨", "漢神", "漢神洲際", "微風", "台北101", "遠東巨城", "巨城",
+              "廣三SOGO", "南紡", "誠品", "京站", "三創", "夢時代", "統一時代", "DREAM PLAZA", "中友",
+              "LaLaport", "三井", "MITSUI OUTLET PARK", "華泰名品城", "SKM Park Outlets",
+              "IKEA", "特力屋", "HOLA", "宜得利", "瑪黑家居", "UNIQLO", "GU", "ZARA", "NET", "lululemon"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: ["壽司郎", "海底撈"],
+            cap_text: "方案：大筆刷 3.3%（指定百貨/Outlet/居家/時尚，需切換方案）",
+            note: "百貨 / Outlet / 居家裝修 / 時尚品味 享 3.3% 回饋"
+          },
+          {
+            id: "richart_shuqu",
+            categories: [
+              "網購", "蝦皮", "momo", "酷澎", "Coupang", "PChome", "淘寶", "Amazon", "東森", "博客來",
+              "Richart Mart", "PayEasy", "iHerb", "SHEIN", "Farfetch", "Olive Young",
+              "線上課程", "知識衛星", "Amazing Talker", "Tutor ABC", "Hahow", "PressPlay",
+              "MyCard", "遊戲橘子", "Steam", "PlayStation", "Nintendo", "Netflix", "Disney+",
+              "ChatGPT", "Notion", "Canva", "Perplexity", "Claude", "AI"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：數趣刷 3.3%（網購/課程/遊戲影音/AI服務，需切換方案）",
+            note: "數趣刷指定網購/線上課程/遊戲影音/AI服務 享 3.3% 回饋"
+          },
+          {
+            id: "richart_travel",
+            categories: [
+              "海外", "歐洲", "日本", "韓國", "泰國", "新加坡", "美洲", "旅遊",
+              "SUICA", "ICOCA", "PASMO", "WOWPASS", "AIRSIM", "Grab", "Uber",
+              "中華航空", "長榮航空", "星宇航空", "台灣虎航", "國泰航空", "華信航空", "立榮航空",
+              "樂桃航空", "阿聯酋航空", "亞洲航空", "酷航", "捷星航空", "新加坡航空", "日本航空", "越捷航空", "航空", "機票",
+              "Klook", "KKday", "Agoda", "Booking.com", "Trip.com", "Airbnb", "Hotels.com", "Expedia", "訂房",
+              "雄獅旅遊", "易遊網", "東南旅遊", "可樂旅遊", "長汎假期", "五福旅遊", "喜鴻假期", "易飛旅遊", "燦星旅遊", "旅行社"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：玩旅刷 3.3%（海外/交通網路/航空/訂房/旅行社，需切換方案）",
+            note: "玩旅刷海外消費/航空/訂房/旅行社 享 3.3% 回饋"
+          },
+          {
+            id: "richart_daily",
+            categories: [
+              "日常採買", "全家", "7-11", "711", "萬家福", "樂家康", "大買家", "唐吉軻德", "LOPIA", "智生活",
+              "臺鐵", "台鐵", "高鐵", "台灣大車隊", "LINEGO", "Yoxi", "Uber", "台灣Bolt", "交通",
+              "加油", "充電", "中油", "全國加油", "全國特急電", "源點", "EVOASIS", "華城", "EVALUE", "USPACE", "Autopass", "車麻吉",
+              "藥妝", "藥局", "寶雅", "康是美", "屈臣氏", "杏一", "大樹藥局", "丁丁藥局", "佑全", "健康人生"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay", "台新 Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：天天刷 3.3%（超商限台新Pay，需切換方案）",
+            note: "天天刷日常採買/通勤交通/加油充電/藥妝藥局 享 3.3% 回饋"
+          },
+          {
+            id: "richart_holiday",
+            categories: ["假日", "週末"],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.02,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: ["全聯"],
+            cap_text: "方案：假日 2%（全聯除外，需切換方案）",
+            note: "假日消費享 2% 回饋（全聯無回饋）"
+          }
+        ]
+      },
+      {
+        card_id: "taishin_friday",
+        name: "台新 friDay聯名卡",
+        base_rate: 0.01,
+        rules: [
+          {
+            id: "friday_tue_fri",
+            categories: ["遠傳", "遠傳繳費", "繳費", "Trip.com", "trip", "Klook", "Agoda", "訂房", "旅遊"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.04,
+            bonus_spend_cap: 33333,
+            exclusions: [],
+            cap_text: "限週二、週五 5%（加碼 4% 上限可刷 33,333 元）",
+            note: "週二/週五刷遠傳繳費、Trip.com、Klook、Agoda 享 5% 回饋"
+          }
+        ]
+      },
+      {
+        card_id: "taishin_jkopay",
+        name: "台新 街口聯名卡",
+        base_rate: 0.01,
+        rules: [
+          {
+            id: "jko_bill",
+            categories: ["繳費", "水電", "瓦斯", "稅", "規費"],
+            payments: ["不限", "街口支付"],
+            base_part_rate: 0.0015,
+            bonus_rate: 0.01,
+            bonus_spend_cap: 2000,
+            exclusions: [],
+            cap_text: "繳費加碼 1% 上限可刷 2,000 元（含 0.15% 基礎）",
+            note: "街口繳費享 1.15% 回饋"
+          },
+          {
+            id: "jko_paypay",
+            categories: ["日本", "PayPay", "日本PayPay"],
+            payments: ["街口支付"],
+            base_part_rate: 0.035,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "指定通路 3.5%（日本 PayPay 限使用街口支付）",
+            note: "日本 PayPay（限街口支付）享 3.5% 回饋"
+          },
+          {
+            id: "jko_channels",
+            categories: [
+              "韓國", "Klook", "KKday", "易遊網", "Agoda", "Airbnb", "DJB", "酷遊卡", "旅遊",
+              "高鐵", "Uber", "叫車吧", "台灣快線", "聯通", "USPACE", "俥亭停車", "停車", "交通",
+              "新光三越", "遠東百貨", "遠百", "遠東巨城", "巨城", "LaLaport", "三井", "MITSUI OUTLET PARK", "百貨",
+              "康是美", "美廉社", "聖德科斯", "藥妝", "超市",
+              "Uber Eats", "foodpanda", "foodomo", "外送",
+              "EZTABLE", "85度C", "清心福全", "三商餐飲", "餐飲", "飲料"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay", "街口支付"],
+            base_part_rate: 0.035,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "指定通路 3.5% 回饋",
+            note: "街口卡指定旅遊/交通/百貨/日常/外送/美食通路 3.5% 回饋"
+          }
+        ]
+      }
+    ];
+
+    let cards = [];
+
+    function loadCards() {
+      const saved = localStorage.getItem("my_cc_rules_v8");
+      if (saved) {
+        try { cards = JSON.parse(saved); } catch (e) { cards = DEFAULT_CARDS; }
+      } else {
+        cards = DEFAULT_CARDS;
+      }
+      document.getElementById("jsonEditor").value = JSON.stringify(cards, null, 2);
+      renderQuickChips();
+    }
+
+    function renderQuickChips() {
+      const tags = ["巨蛋吃飯", "ChatGPT", "寶雅", "SUICA", "KTV", "全盈+PAY", "壽司郎", "海底撈", "高鐵", "全支付"];
+      const container = document.getElementById("quickChips");
+      container.innerHTML = "";
+      tags.forEach(tag => {
+        const btn = document.createElement("button");
+        btn.className = "chip";
+        btn.textContent = tag;
+        btn.onclick = () => {
+          document.getElementById("categoryInput").value = tag;
+          if (tag === "全支付") {
+            document.getElementById("paymentInput").value = "全支付";
+          } else if (tag === "全盈+PAY") {
+            document.getElementById("paymentInput").value = "全盈+PAY";
+          }
+          calculate();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function quickSelect(text) {
+      document.getElementById("categoryInput").value = text;
+      calculate();
+    }
+
+    function renderAskBox(keyword) {
+      const box = document.getElementById("askBoxContainer");
+      if (!keyword) { box.innerHTML = ""; return; }
+
+      const isDeptOrDining = (keyword.includes("巨蛋") || keyword.includes("百貨") || keyword.includes("漢神")) &&
+                             (keyword.includes("吃飯") || keyword.includes("餐") || keyword.includes("食") || keyword === "巨蛋" || keyword === "漢神巨蛋");
+      const alreadySpecific = keyword.includes("壽司郎") || keyword.includes("海底撈") || keyword.includes("漢神巨蛋(一般)");
+
+      if (isDeptOrDining && !alreadySpecific) {
+        box.innerHTML = `
+          <div class="ask-box">
+            <div class="ask-title">🤔 誒！你是要在百貨／巨蛋裡吃飯嗎？請確認這家店的發票抬頭：</div>
+            <div class="ask-actions">
+              <button class="ask-btn" onclick="quickSelect('壽司郎')">是壽司郎（發票開壽司郎 → 改切好饗刷）</button>
+              <button class="ask-btn" onclick="quickSelect('海底撈')">是海底撈（發票開海底撈 → 改切Chill刷 10%）</button>
+              <button class="ask-btn" onclick="quickSelect('漢神巨蛋(一般)')">一般百貨專櫃/餐廳（發票開百貨）</button>
+            </div>
+          </div>`;
+      } else {
+        box.innerHTML = "";
+      }
+    }
+
+    function calculate() {
+      const keyword = document.getElementById("categoryInput").value.trim().toLowerCase();
+      const payment = document.getElementById("paymentInput").value;
+      const amount = Math.max(0, Number(document.getElementById("amountInput").value) || 0);
+      const modeHint = document.getElementById("modeHint");
+
+      renderAskBox(keyword);
+
+      if (!keyword && payment === "不限") {
+        modeHint.innerHTML = `<div class="hint-box">💡 未輸入消費類別且未指定支付方式，目前顯示各卡「一般消費基礎回饋」排序。</div>`;
+      } else if (!keyword && payment !== "不限") {
+        modeHint.innerHTML = `<div class="hint-box">💡 目前僅依支付方式「<strong>${payment}</strong>」篩選一般通路最高回饋（不包含特定商家加碼）。</div>`;
+      } else {
+        modeHint.innerHTML = "";
+      }
+
+      const results = cards.map(card => {
+        let bestReward = Math.floor(amount * card.base_rate);
+        let matchedNote = `一般消費基礎回饋 ${(card.base_rate * 100).toFixed(1)}%`;
+        let capText = "無加碼上限（基礎回饋）";
+        let capWarning = "";
+        let specialTip = "";
+
+        card.rules.forEach(rule => {
+          const isExcluded = keyword && rule.exclusions && rule.exclusions.some(ex => keyword.includes(ex.toLowerCase()));
+          if (isExcluded) return;
+
+          if (!keyword && payment === "不限") return;
+
+          let catMatch = false;
+          let payMatch = false;
+          if (!keyword && payment !== "不限") {
+            catMatch = rule.general_payment === true;
+            payMatch = rule.payments.includes(payment);
+          } else {
+            catMatch = rule.categories.some(c => c.toLowerCase().includes(keyword) || keyword.includes(c.toLowerCase()));
+            payMatch = payment === "不限" || rule.payments.includes("不限") || rule.payments.includes(payment);
+          }
+
+          if (catMatch && payMatch) {
+            const baseReward = Math.floor(amount * rule.base_part_rate);
+            const eligibleBonusSpend = rule.bonus_spend_cap ? Math.min(amount, rule.bonus_spend_cap) : amount;
+            const bonusReward = Math.floor(eligibleBonusSpend * rule.bonus_rate);
+            const totalReward = baseReward + bonusReward;
+
+            if (totalReward > bestReward) {
+              bestReward = totalReward;
+              matchedNote = rule.note;
+              capText = rule.cap_text;
+              if (rule.bonus_spend_cap && amount > rule.bonus_spend_cap) {
+                capWarning = `⚠ 單筆金額超過加碼上限 ${rule.bonus_spend_cap.toLocaleString()} 元，超出部分僅以基礎 ${(rule.base_part_rate * 100).toFixed(1)}% 計算`;
+              } else {
+                capWarning = "";
+              }
+              if (rule.special_tip && keyword && rule.tip_keywords && rule.tip_keywords.some(tk => keyword.includes(tk.toLowerCase()))) {
+                specialTip = rule.special_tip;
+              } else {
+                specialTip = "";
+              }
+            }
+          }
+        });
+
+        const effectiveRate = amount > 0 ? ((bestReward / amount) * 100).toFixed(2) : "0.00";
+        return { name: card.name, reward: bestReward, rateText: effectiveRate, note: matchedNote, capText, capWarning, specialTip };
+      });
+
+      results.sort((a, b) => b.reward - a.reward);
+      const container = document.getElementById("resultsContainer");
+      container.innerHTML = results.map((r, i) => `
+        <div class="result-card ${i === 0 ? 'best' : ''}">
+          <div class="result-header">
+            <span class="card-name">${r.name}</span>
+            ${i === 0 ? '<span class="badge">最高回饋</span>' : ''}
+          </div>
+          <div class="reward-amount">預估回饋 $${r.reward} 元 <span style="font-size:0.85rem;color:#475569;font-weight:500;">(實質約 ${r.rateText}%)</span></div>
+          <div class="cap-tag">📌 ${r.capText}</div>
+          <div class="meta" style="margin-top:6px;">${r.note}</div>
+          ${r.specialTip ? `<div class="special-tip">💡 ${r.specialTip}</div>` : ''}
+          ${r.capWarning ? `<div class="meta warn" style="margin-top:4px;">${r.capWarning}</div>` : ''}
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tab-query").classList.toggle("hidden", tab !== "query");
+      document.getElementById("tab-config").classList.toggle("hidden", tab !== "config");
+      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", (tab === "query" && idx === 0) || (tab === "config" && idx === 1));
+      });
+    }
+
+    function saveConfig() {
+      try {
+        const parsed = JSON.parse(document.getElementById("jsonEditor").value);
+        if (!Array.isArray(parsed)) throw new Error("必須是陣列格式");
+        cards = parsed;
+        localStorage.setItem("my_cc_rules_v8", JSON.stringify(cards));
+        switchTab("query");
+        calculate();
+      } catch (e) {
+        alert("JSON 格式有誤，請檢查括號與逗號：" + e.message);
+      }
+    }
+
+    function resetConfig() {
+      if (confirm("確定要還原為預設（永豐＋星展＋台新完整Richart）嗎？")) {
+        localStorage.removeItem("my_cc_rules_v8");
+        loadCards();
+        calculate();
+      }
+    }
+
+    loadCards();
+    calculate();
+  </script>
+</body>
+</html>
