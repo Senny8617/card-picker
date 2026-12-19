@@ -18,33 +18,45 @@
       --border: #e2e8f0;
       --success: #16a34a;
       --warning: #d97706;
+      --danger: #dc2626;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 600px; margin-inline: auto; }
-    h1 { font-size: 1.35rem; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; }
-    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-    .tab-btn { flex: 1; padding: 10px; border: 1px solid var(--border); background: var(--card-bg); border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--muted); }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; max-width: 660px; margin-inline: auto; }
+    h1 { font-size: 1.35rem; margin: 0 0 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .month-pill { font-size: 0.8rem; background: #e2e8f0; color: #334155; padding: 4px 10px; border-radius: 999px; font-weight: 600; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+    .tab-btn { flex: 1; padding: 10px 6px; border: 1px solid var(--border); background: var(--card-bg); border-radius: 10px; cursor: pointer; font-weight: 600; color: var(--muted); font-size: 0.88rem; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .panel { background: var(--card-bg); padding: 16px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 16px; }
     .field { margin-bottom: 12px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
-    input[type="text"], input[type="number"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; outline: none;
+    input[type="text"], input[type="number"], select {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.96rem; outline: none; background: #fff;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    input:focus, select:focus { border-color: var(--primary); }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .chip { padding: 5px 11px; background: #eef2ff; color: var(--primary); border-radius: 20px; font-size: 0.82rem; cursor: pointer; border: none; font-weight: 500; }
+    .chip { padding: 5px 11px; background: #eef2ff; color: var(--primary); border-radius: 20px; font-size: 0.82rem; cursor: pointer; border: 1px solid transparent; font-weight: 500; }
     .chip:hover { background: #e0e7ff; }
+    .chip.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
     .btn { width: 100%; padding: 12px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
     .btn:hover { background: var(--primary-hover); }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); margin-top: 8px; }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; border: 1px solid var(--primary); background: #fff; color: var(--primary); font-weight: 600; cursor: pointer; }
+    .btn-sm:hover { background: #eff6ff; }
+    .btn-danger-outline { background: transparent; border: 1px solid #fecaca; color: var(--danger); margin-top: 8px; }
     .result-card { border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 10px; background: #fff; }
     .result-card.best { border: 2px solid var(--success); background: #f0fdf4; }
-    .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .card-name { font-weight: 700; font-size: 1.05rem; }
-    .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; background: var(--success); color: #fff; font-weight: 600; }
+    .result-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; flex-wrap: wrap; }
+    .card-name { font-weight: 700; font-size: 1.02rem; }
+    .plan-sub { font-size: 0.84rem; color: #475569; font-weight: 600; }
+    .badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; background: var(--success); color: #fff; font-weight: 600; white-space: nowrap; }
+    .pay-badge { font-size: 0.75rem; padding: 3px 8px; border-radius: 12px; background: #dbeafe; color: #1d4ed8; font-weight: 600; white-space: nowrap; }
     .reward-amount { font-size: 1.25rem; font-weight: 800; color: var(--success); }
     .cap-tag { display: inline-block; margin-top: 6px; padding: 4px 8px; background: #fef3c7; color: #92400e; border-radius: 6px; font-size: 0.8rem; font-weight: 600; }
+    .match-line { margin-top: 8px; padding: 7px 10px; background: #f8fafc; border-left: 3px solid var(--primary); border-radius: 6px; font-size: 0.84rem; color: #334155; }
+    .alert-box { margin-top: 8px; padding: 8px 10px; border-radius: 8px; font-size: 0.83rem; font-weight: 700; }
+    .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #b45309; }
+    .alert-over { background: #fef2f2; border: 1px solid #fca5a5; color: var(--danger); }
     .special-tip { margin-top: 8px; padding: 8px 10px; background: #e0f2fe; border-left: 3px solid #0284c7; color: #0369a1; border-radius: 6px; font-size: 0.82rem; font-weight: 600; line-height: 1.45; }
     .ask-box { background: #fff7ed; border: 1.5px solid #fb923c; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
     .ask-title { font-size: 0.9rem; font-weight: 700; color: #9a3412; margin-bottom: 8px; }
@@ -52,21 +64,40 @@
     .ask-btn { padding: 6px 12px; border-radius: 8px; border: 1px solid #fdba74; background: #fff; color: #c2410c; font-size: 0.84rem; font-weight: 600; cursor: pointer; }
     .ask-btn:hover { background: #ffedd5; }
     .meta { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
-    .warn { color: var(--warning); font-weight: 600; }
+    .preview-box { background: #f1f5f9; color: #0f172a; padding: 10px 12px; border-radius: 8px; font-size: 0.86rem; margin-bottom: 12px; line-height: 1.5; }
+    .progress-wrap { margin-top: 10px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; gap: 8px; }
+    .progress-bar { height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--success); transition: width 0.2s; }
+    .progress-fill.warn { background: var(--warning); }
+    .progress-fill.over { background: var(--danger); }
+    .over-text { color: var(--danger); font-weight: 700; }
     .hidden { display: none; }
     .hint-box { font-size: 0.85rem; color: var(--primary); background: #eef2ff; padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; }
-    textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; min-height: 300px; }
+    .log-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 8px; }
+    .log-item:last-child { border-bottom: none; }
+    .del-btn { border: none; background: #fee2e2; color: var(--danger); border-radius: 6px; padding: 4px 8px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 0.88rem; z-index: 99; opacity: 0; transition: opacity 0.2s; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .check-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; cursor: pointer; background: #fff; }
+    .detail-box { margin-top: 12px; padding: 12px; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; }
+    .rule-editor-card { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+    .rule-editor-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
   </style>
 </head>
 <body>
 
   <h1>
     <span>💳 刷卡回饋試算</span>
+    <span class="month-pill" id="monthLabel"></span>
   </h1>
 
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('query')">查詢試算</button>
-    <button class="tab-btn" onclick="switchTab('config')">編輯卡片規則 (JSON)</button>
+    <button class="tab-btn" onclick="switchTab('ledger')">本月記帳 / 上限</button>
+    <button class="tab-btn" onclick="switchTab('addcard')">＋ 卡片與規則</button>
   </div>
 
   <!-- 查詢分頁 -->
@@ -74,27 +105,28 @@
     <div class="panel">
       <div class="field">
         <label>消費類別 / 商家關鍵字（可留空，只選支付方式）</label>
-        <input type="text" id="categoryInput" placeholder="例如：巨蛋吃飯、ChatGPT、寶雅、SUICA、KTV、全盈+PAY..." oninput="calculate()" />
+        <input type="text" id="categoryInput" placeholder="例如：大遠百、新光三越、漢來、洲際、假日、Steam..." oninput="calculate()" />
         <div class="chips" id="quickChips"></div>
       </div>
 
-      <div class="field">
-        <label>預計支付方式</label>
-        <select id="paymentInput" onchange="calculate()">
-          <option value="不限">不限 / 都可以</option>
-          <option value="實體刷">實體刷卡 / 感應</option>
-          <option value="Apple Pay">Apple Pay / Google Pay</option>
-          <option value="LINE Pay">LINE Pay</option>
-          <option value="台新 Pay">台新 Pay</option>
-          <option value="街口支付">街口支付</option>
-          <option value="全支付">全支付</option>
-          <option value="全盈+PAY">全盈+PAY</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>消費金額（新台幣元）</label>
-        <input type="number" id="amountInput" value="100" min="1" oninput="calculate()" />
+      <div class="row-2">
+        <div class="field">
+          <label>預計支付方式（優先級高於場地）</label>
+          <select id="paymentInput" onchange="calculate()">
+            <option value="不限">不限 / 都可以</option>
+            <option value="實體刷">實體刷卡 / 感應</option>
+            <option value="Apple Pay">Apple Pay / Google Pay</option>
+            <option value="LINE Pay">LINE Pay</option>
+            <option value="台新 Pay">台新 Pay</option>
+            <option value="街口支付">街口支付</option>
+            <option value="全支付">全支付</option>
+            <option value="全盈+PAY">全盈+PAY</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>消費金額（新台幣元）</label>
+          <input type="number" id="amountInput" value="100" min="1" oninput="calculate()" />
+        </div>
       </div>
     </div>
 
@@ -103,19 +135,164 @@
     <div id="resultsContainer"></div>
   </div>
 
-  <!-- 規則編輯分頁 -->
-  <div id="tab-config" class="hidden">
+  <!-- 記帳與上限分頁 -->
+  <div id="tab-ledger" class="hidden">
     <div class="panel">
-      <p class="meta" style="margin-top:0;">
-        修改下方 JSON 即可更新你的信用卡清單與上限規則。資料儲存在瀏覽器本機。
-      </p>
-      <textarea id="jsonEditor"></textarea>
-      <button class="btn" onclick="saveConfig()">儲存並套用規則</button>
-      <button class="btn btn-outline" onclick="resetConfig()">還原預設（永豐＋星展＋台新完整Richart）</button>
+      <h3 style="margin:0 0 12px;font-size:1rem;">新增本月刷卡紀錄</h3>
+      <div class="field">
+        <label>信用卡</label>
+        <select id="logCardSelect" onchange="onLogCardChange()"></select>
+      </div>
+      <div class="field">
+        <label>對應加碼池 / 規則（用於計算上限）</label>
+        <select id="logRuleSelect" onchange="renderLedgerPreview()"></select>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>金額（元）</label>
+          <input type="number" id="logAmountInput" value="1000" min="1" oninput="renderLedgerPreview()" />
+        </div>
+        <div class="field">
+          <label>備註 / 商家</label>
+          <input type="text" id="logNoteInput" placeholder="例如：大遠百、新光三越" />
+        </div>
+      </div>
+      <div id="ledgerPreviewBox" class="preview-box"></div>
+      <button class="btn" onclick="addLedgerEntry()">＋ 記一筆到本月</button>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <label style="margin:0;">本月累計與上限（可複選卡片）</label>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-sm" onclick="selectAllCards('cap', true)">全選</button>
+          <button class="btn-sm" onclick="selectAllCards('cap', false)">清空</button>
+        </div>
+      </div>
+      <div class="chips" id="capCardChips"></div>
+      <div id="capCardsDetail" style="margin-top:12px;"></div>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <h3 style="margin:0;font-size:1rem;">本月明細（可複選卡片篩選）</h3>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="meta" id="logCountLabel"></span>
+          <button class="btn-sm" onclick="selectAllCards('log', true)">全選</button>
+          <button class="btn-sm" onclick="selectAllCards('log', false)">清空</button>
+        </div>
+      </div>
+      <div class="chips" id="logCardChips"></div>
+      <div id="ledgerListContainer" style="margin-top:10px;"></div>
+      <button class="btn btn-danger-outline" onclick="clearCurrentMonthLogs()">清除本月所有記帳</button>
     </div>
   </div>
 
+  <!-- 卡片與規則管理分頁 -->
+  <div id="tab-addcard" class="hidden">
+    <div class="panel">
+      <h3 style="margin:0 0 12px;font-size:1rem;">新增卡片或為既有卡片加規則</h3>
+
+      <div class="field">
+        <label>目標卡片</label>
+        <select id="targetCardMode" onchange="toggleNewCardFields()"></select>
+      </div>
+
+      <div id="newCardFields">
+        <div class="row-2">
+          <div class="field">
+            <label>新卡片名稱</label>
+            <input type="text" id="newCardName" placeholder="例如：國泰 CUBE卡" />
+          </div>
+          <div class="field">
+            <label>一般基礎回饋率（%）</label>
+            <input type="number" id="newCardBaseRate" value="1" step="0.1" min="0" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label>規則回饋率（含基礎 %）</label>
+          <input type="number" id="ruleTotalRate" value="3.3" step="0.1" min="0" />
+        </div>
+        <div class="field">
+          <label>加碼刷卡上限（元，無上限留空）</label>
+          <input type="number" id="ruleCap" placeholder="例如：10000" min="0" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>適用支付方式（可複選）</label>
+        <div class="check-row" id="rulePaymentChecks">
+          <label class="check-pill"><input type="checkbox" value="不限" checked /> 不限</label>
+          <label class="check-pill"><input type="checkbox" value="實體刷" /> 實體刷</label>
+          <label class="check-pill"><input type="checkbox" value="Apple Pay" /> Apple Pay</label>
+          <label class="check-pill"><input type="checkbox" value="LINE Pay" /> LINE Pay</label>
+          <label class="check-pill"><input type="checkbox" value="台新 Pay" /> 台新 Pay</label>
+          <label class="check-pill"><input type="checkbox" value="街口支付" /> 街口支付</label>
+          <label class="check-pill"><input type="checkbox" value="全支付" /> 全支付</label>
+          <label class="check-pill"><input type="checkbox" value="全盈+PAY" /> 全盈+PAY</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>適用類別／商家關鍵字（用逗號或頓號分隔）</label>
+        <input type="text" id="ruleCategories" placeholder="例如：大遠百, 壽司郎, 超商" />
+      </div>
+
+      <div class="field">
+        <label>規則說明 / 備註</label>
+        <input type="text" id="ruleNote" placeholder="例如：指定通路享 3.3% 回饋" />
+      </div>
+
+      <button class="btn" onclick="submitNewCardOrRule()">儲存卡片 / 規則</button>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3 style="margin:0;font-size:1rem;">既有卡片規則（面板式檢視與編輯）</h3>
+        <button class="btn-sm" onclick="resetCardsToDefault()">還原預設</button>
+      </div>
+      <div id="cardSummaryList"></div>
+
+      <div id="cardEditorPanel" class="detail-box hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong id="editingCardTitle">編輯卡片規則</strong>
+          <button class="btn-sm" onclick="closeCardEditor()">收合</button>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>卡片名稱</label>
+            <input type="text" id="editCardName" />
+          </div>
+          <div class="field">
+            <label>基礎回饋率（%）</label>
+            <input type="number" id="editCardBaseRate" step="0.1" min="0" />
+          </div>
+        </div>
+        <div id="editRulesContainer"></div>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <button class="btn-sm" onclick="addRuleRowToEditor()">＋ 新增一條規則</button>
+          <button class="btn" style="flex:1;" onclick="saveEditedCardPanel()">儲存這張卡的規則</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
   <script>
+    const STORAGE_CARDS_KEY = "my_cc_rules_v13";
+    const STORAGE_LOGS_KEY = "my_cc_logs_v1";
+    const ALL_PAYMENTS = ["不限", "實體刷", "Apple Pay", "LINE Pay", "台新 Pay", "街口支付", "全支付", "全盈+PAY"];
+    const DEFAULT_CAP_SELECTED_IDS = [
+      "sinopac_daway",
+      "sinopac_55688",
+      "sinopac_cash",
+      "dbs_legend"
+    ];
+
     const DEFAULT_CARDS = [
       {
         card_id: "sinopac_daway",
@@ -124,15 +301,17 @@
         rules: [
           {
             id: "linepay",
+            plan_name: "LINE Pay 加碼",
+            cap_group: "daway_linepay",
             general_payment: true,
-            categories: ["一般", "餐飲", "超商", "購物", "LINE Pay"],
+            categories: ["一般", "餐飲", "超商", "購物", "LINE Pay", "百貨", "大遠百", "新光三越"],
             payments: ["LINE Pay"],
             base_part_rate: 0.005,
             bonus_rate: 0.015,
             bonus_spend_cap: 20000,
             exclusions: [],
-            cap_text: "加碼 1.5% 上限可刷 20,000 元（約 300 元回饋），基礎 0.5% 無上限",
-            note: "綁定 LINE Pay 享 2% 回饋（0.5% 基礎 + 1.5% 加碼）"
+            cap_text: "加碼 1.5% 上限可刷 20,000 元（基礎 0.5%）",
+            note: "綁定 LINE Pay 享 2% 回饋"
           }
         ]
       },
@@ -143,14 +322,16 @@
         rules: [
           {
             id: "train_hsr",
+            plan_name: "高鐵台鐵加碼",
+            cap_group: "55688_hsr",
             categories: ["台鐵", "臺鐵", "高鐵", "火車", "交通"],
             payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
             base_part_rate: 0.01,
             bonus_rate: 0.03,
             bonus_spend_cap: 6666,
             exclusions: [],
-            cap_text: "加碼 3% 上限可刷 6,666 元（約 200 元回饋），基礎 1% 無上限",
-            note: "台鐵 / 高鐵享 4% 回饋（1% 基礎 + 3% 加碼）"
+            cap_text: "加碼 3% 上限可刷 6,666 元（基礎 1%）",
+            note: "台鐵 / 高鐵享 4% 回饋"
           }
         ]
       },
@@ -160,29 +341,35 @@
         base_rate: 0.01,
         rules: [
           {
+            id: "dept",
+            plan_name: "指定百貨 4%",
+            cap_group: "cash_bonus_10k",
+            categories: ["百貨", "大遠百", "遠東百貨", "遠百", "漢神巨蛋", "巨蛋", "漢神百貨", "漢神", "遠東SOGO", "SOGO", "新光三越"],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.03,
+            bonus_spend_cap: 10000,
+            exclusions: ["壽司郎", "海底撈"],
+            cap_text: "加碼 3% 上限可刷 10,000 元（基礎 1%）",
+            note: "指定百貨享 4% 回饋（獨立發票餐廳除外）"
+          },
+          {
             id: "online",
+            plan_name: "指定網購 4%",
+            cap_group: "cash_bonus_10k",
             categories: ["網購", "蝦皮", "momo", "PChome", "淘寶", "Amazon", "酷澎", "Coupang"],
             payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
             base_part_rate: 0.01,
             bonus_rate: 0.03,
             bonus_spend_cap: 10000,
             exclusions: [],
-            cap_text: "加碼 3% 上限可刷 10,000 元（300 元回饋），基礎 1% 無上限",
-            note: "指定網購享 4% 回饋（1% 基礎 + 3% 加碼）"
-          },
-          {
-            id: "dept",
-            categories: ["百貨", "漢神巨蛋", "巨蛋", "漢神百貨", "漢神", "遠東SOGO", "SOGO", "遠東百貨", "遠百"],
-            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
-            base_part_rate: 0.01,
-            bonus_rate: 0.03,
-            bonus_spend_cap: 10000,
-            exclusions: ["壽司郎", "海底撈"],
-            cap_text: "加碼 3% 上限可刷 10,000 元（300 元回饋），基礎 1% 無上限",
-            note: "指定百貨享 4% 回饋（獨立發票餐廳如壽司郎、海底撈除外）"
+            cap_text: "加碼 3% 上限可刷 10,000 元（基礎 1%）",
+            note: "指定網購享 4% 回饋"
           },
           {
             id: "pxpay_plus",
+            plan_name: "全支付 4%",
+            cap_group: "cash_bonus_10k",
             general_payment: true,
             categories: ["全支付", "全部", "一般", "餐飲", "超商", "超市", "購物"],
             payments: ["全支付"],
@@ -190,7 +377,7 @@
             bonus_rate: 0.03,
             bonus_spend_cap: 10000,
             exclusions: ["繳費", "水電", "瓦斯", "稅", "規費"],
-            cap_text: "加碼 3% 上限可刷 10,000 元（300 元回饋），基礎 1% 無上限",
+            cap_text: "加碼 3% 上限可刷 10,000 元（基礎 1%）",
             note: "使用全支付享 4% 回饋（繳費除外）"
           }
         ]
@@ -202,14 +389,16 @@
         rules: [
           {
             id: "overseas_regions",
+            plan_name: "日韓星美 5%",
+            cap_group: "dbs_overseas_15k",
             categories: ["日本", "韓國", "泰國", "新加坡", "美洲", "海外", "旅遊"],
             payments: ["不限", "實體刷", "Apple Pay"],
             base_part_rate: 0.01,
             bonus_rate: 0.04,
             bonus_spend_cap: 15000,
             exclusions: [],
-            cap_text: "加碼 4% 上限可刷 15,000 元（約 600 元回饋），需當地消費；基礎 1% 無上限",
-            note: "日本/韓國/泰國/新加坡/美洲享 5% 回饋（需當地消費）"
+            cap_text: "加碼 4% 上限可刷 15,000 元（需當地消費）",
+            note: "日本/韓國/泰國/新加坡/美洲享 5% 回饋"
           }
         ]
       },
@@ -219,26 +408,55 @@
         base_rate: 0.01,
         rules: [
           {
-            id: "legend_channels",
+            id: "legend_entertainment",
+            plan_name: "娛樂無限 10%",
+            cap_group: "dbs_legend_500pt",
             categories: [
-              "App Store", "Google Play", "應用程式商店",
-              "Garena", "GASH", "MyCard", "Nintendo", "PlayStation", "Steam", "巴哈姆特", "遊戲",
-              "Logitech", "NOVA", "三創生活園區", "三創", "3C",
-              "寬宏售票", "KKTIX", "年代售票", "拓元售票", "售票",
-              "Animate", "野獸國", "POPMART", "鼎美玩具", "KHTOY", "TOYSNAP", "東海模型", "動漫", "潮玩",
-              "YouTube Premium", "Netflix", "Disney+", "Twitch", "TikTok", "串流",
-              "Catchplay", "KKTV", "LiTV", "影音",
-              "Spotify", "KKBOX", "音樂",
-              "蝦皮", "淘寶", "Uber Eats", "foodpanda", "外送",
-              "麥當勞", "肯德基", "摩斯漢堡", "拿坡里", "PizzaHut", "Pizza Hut", "速食"
+              "App Store", "Google Play",
+              "Garena", "GASH", "MyCard", "Nintendo", "Play Station", "Steam", "巴哈姆特",
+              "Logitech", "NOVA", "三創生活園區", "三創",
+              "寬宏售票", "KKTIX", "年代售票", "拓元售票",
+              "Animate", "野獸國", "POPMART", "鼎美玩具", "KHTOY", "TOYSNAP", "東海模型"
             ],
             payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
             base_part_rate: 0.01,
             bonus_rate: 0.09,
             bonus_spend_cap: 5555,
             exclusions: [],
-            cap_text: "通路 10% 上限可刷 5,555 元（基礎 1%）",
-            note: "指定娛樂/影音/生活補給通路享 10% 回饋（含基礎 1%）"
+            cap_text: "加碼 9% 上限 500 點／月（約可刷 5,555 元，含基礎 1%）",
+            note: "娛樂無限：App/遊戲平台/3C/售票/潮玩動漫享最高 10%"
+          },
+          {
+            id: "legend_media",
+            plan_name: "影音充電 10%",
+            cap_group: "dbs_legend_500pt",
+            categories: [
+              "YouTube Premium", "Netflix", "Disney+", "Twitch", "TikTok",
+              "愛奇藝", "Catchplay", "KKTV", "LiTV", "Spotify", "KKBOX", "串流", "影音", "音樂"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.09,
+            bonus_spend_cap: 5555,
+            exclusions: [],
+            cap_text: "加碼 9% 上限 500 點／月（約可刷 5,555 元，含基礎 1%）",
+            note: "影音充電：國際串流/影音平台/音樂享最高 10%"
+          },
+          {
+            id: "legend_supply",
+            plan_name: "生活補給 10%",
+            cap_group: "dbs_legend_500pt",
+            categories: [
+              "蝦皮", "淘寶", "Uber Eats", "foodpanda",
+              "麥當勞", "肯德基", "摩斯漢堡", "拿坡里", "Pizza Hut", "必勝客"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.01,
+            bonus_rate: 0.09,
+            bonus_spend_cap: 5555,
+            exclusions: [],
+            cap_text: "加碼 9% 上限 500 點／月（約可刷 5,555 元，含基礎 1%）",
+            note: "生活補給：蝦皮/淘寶/外送/速食享最高 10%"
           }
         ]
       },
@@ -248,141 +466,27 @@
         base_rate: 0.003,
         rules: [
           {
-            id: "richart_chill_10_party",
-            categories: [
-              "詹記麻辣火鍋", "詹記", "萬客什鍋", "海底撈", "屋馬燒肉", "屋馬", "茶六燒肉堂", "茶六",
-              "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna共樂遊", "BRUN不然", "CAFE ACME",
-              "The Antipodean", "貳樓", "樂子 the Diner", "樂子", "Fake Sober", "Draft Land",
-              "臺虎精釀", "啜飲室", "ABV系列", "ABV", "Bar TCRC", "Bar Home", "Phowa", "MOONROCK",
-              "台灣代駕", "Motodomo", "愛車管家"
-            ],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.10,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－歡聚微醺 最高 10%（需切換方案）",
-            note: "Chill刷指定火鍋/燒肉/早午餐/酒吧/代駕等享最高 10% 回饋",
-            tip_keywords: ["海底撈"],
-            special_tip: "發票抬頭提醒：若在巨蛋／百貨內吃海底撈，切【Chill刷】最高 10% 會比大筆刷高出很多！"
-          },
-          {
-            id: "richart_chill_10_drink",
-            categories: ["50嵐", "得正", "五桐號", "龜記", "UG TEA", "叮哥茶飲", "叮哥", "CAFE!N", "%Arabica", "COMPOSE COFFEE", "飲料", "咖啡"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.10,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－日常續命 最高 10%（需切換方案）",
-            note: "Chill刷指定手搖飲/咖啡享最高 10% 回饋"
-          },
-          {
-            id: "richart_chill_5_date",
-            categories: ["饗饗", "INPARADISE", "NAGOMI"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－約會犒賞 最高 5%（需切換方案）",
-            note: "饗饗 INPARADISE / NAGOMI 享最高 5% 回饋"
-          },
-          {
-            id: "richart_chill_5_kpop",
-            categories: ["WEVERSE", "K-MONSTAR", "微樂客", "五大唱片", "仙女樹", "FANME", "NOL", "追星", "專輯"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－應援追星 最高 5%（需切換方案）",
-            note: "WEVERSE / K-MONSTAR / 微樂客 / 五大唱片 / 仙女樹 / FANME / NOL 享最高 5%"
-          },
-          {
-            id: "richart_chill_5_ent",
-            categories: ["巴哈姆特", "BOOKWALKER", "Animate", "樂天KOBO", "KOBO", "Readmoo", "讀墨", "Netflix", "Disney+", "愛爾達"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－熬夜追更 最高 5%（需切換方案）",
-            note: "巴哈姆特 / BOOKWALKER / Animate / KOBO / 讀墨 / Netflix / Disney+ / 愛爾達享最高 5%"
-          },
-          {
-            id: "richart_chill_5_pinkoi",
-            categories: ["Pinkoi"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－數位外掛 最高 5%（10/1起新增，需切換方案）",
-            note: "Pinkoi 享最高 5% 回饋"
-          },
-          {
-            id: "richart_chill_5_health",
-            categories: ["好好生醫", "POPCARE", "好在乎", "營養師輕食", "VITABOX", "MYPROTEIN", "UrMart", "優馬選品", "保健"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－營養補給 最高 5%（需切換方案）",
-            note: "指定營養補給品牌享最高 5% 回饋"
-          },
-          {
-            id: "richart_chill_5_gym",
-            categories: ["Anytime Fitness", "健身工廠", "World Gym", "超核心", "Hypercore", "KX PILATES", "虎鐵健身", "皮拉提斯", "17FIT", "健身"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－體態養成 最高 5%（需切換方案）",
-            note: "指定健身房 / 皮拉提斯享最高 5% 回饋"
-          },
-          {
-            id: "richart_chill_5_sport",
-            categories: ["Adidas", "New Balance", "PUMA", "Onitsuka Tiger", "Nike", "HOKA", "Salomon", "lululemon", "運動"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.05,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－運動品牌 最高 5%（需切換方案）",
-            note: "指定運動品牌享最高 5% 回饋"
-          },
-          {
-            id: "richart_chill_33_digital",
-            categories: ["Apple 直營", "Apple官網", "Studio A", "DJI", "Insta360", "GoPro", "蝦皮", "淘寶", "酷澎", "Uber Eats"],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.033,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：Chill刷－數位外掛 最高 3.3%（需切換方案）",
-            note: "Apple直營/Studio A/DJI/蝦皮/淘寶/酷澎/Uber Eats 享最高 3.3%"
-          },
-          {
             id: "richart_pay_38",
+            plan_name: "Pay著刷（台新Pay 3.8%）",
+            cap_group: "richart_pay_38",
             general_payment: true,
             categories: [
-              "台新Pay", "台新 Pay", "台新Pay+", "全家", "7-11", "711", "新光三越", "Richart Mart",
-              "康是美", "IKEA", "NET", "台灣Pay", "TWQR", "神腦", "燦坤", "全國電子", "麥當勞",
-              "美廉社", "大樹藥局", "LAWSON", "BicCamera", "GS25", "DAISO", "日本", "韓國"
+              "台新Pay", "台新 Pay", "台新Pay+", "全家", "7-11", "新光三越", "Richart Mart",
+              "康是美", "IKEA", "NET", "TWQR", "台灣Pay", "神腦", "燦坤", "全國電子",
+              "麥當勞", "美廉社", "大樹藥局", "LAWSON", "BicCamera", "GS25", "DAISO", "日本", "韓國"
             ],
             payments: ["台新 Pay"],
             base_part_rate: 0.038,
             bonus_rate: 0,
             bonus_spend_cap: null,
             exclusions: ["繳稅", "繳費"],
-            cap_text: "方案：Pay著刷 3.8%（台新Pay/台新Pay+；日韓免1.5%手續費）",
-            note: "台新Pay / 台新Pay+ 綁定支付享 3.8% 回饋"
+            cap_text: "方案：Pay著刷 3.8%（台新Pay / 台新Pay+）",
+            note: "台新Pay / 台新Pay+ 綁定支付享 3.8%（日韓交易另享免 1.5% 海外手續費）"
           },
           {
             id: "richart_pay_line_23",
+            plan_name: "Pay著刷（LINE Pay / 全盈+Pay 2.3%）",
+            cap_group: "richart_pay_line_23",
             general_payment: true,
             categories: ["LINE Pay", "全盈+PAY", "全盈", "一般", "餐飲", "購物"],
             payments: ["LINE Pay", "全盈+PAY"],
@@ -390,105 +494,165 @@
             bonus_rate: 0,
             bonus_spend_cap: null,
             exclusions: ["四大超商", "全家", "7-11", "萊爾富", "OK", "繳稅", "繳費"],
-            cap_text: "方案：Pay著刷 2.3%（LINE Pay / 全盈+PAY，四大超商與繳稅費不回饋）",
-            note: "LINE Pay / 全盈+PAY 享 2.3% 回饋（排除四大超商與繳稅費）"
+            cap_text: "方案：Pay著刷 2.3%（LINE Pay / 全盈+PAY）",
+            note: "LINE Pay / 全盈+PAY 享 2.3%（排除四大超商、繳稅費）"
           },
           {
-            id: "richart_dining",
-            categories: [
-              "吃飯", "餐飲", "餐廳", "全臺餐飲", "王品瘋Pay", "王品", "壽司郎", "巨蛋壽司郎",
-              "外送", "Uber Eats", "foodpanda", "購票", "售票", "拓元", "KKTIX", "年代", "寬宏", "OPENTIX", "FunNow",
-              "飯店", "晶華", "雲朗", "萬豪", "煙波", "老爺", "福華", "漢來", "君悅", "高雄洲際", "勤美洲際", "礁溪寒沐",
-              "KTV", "錢櫃", "好樂迪", "ONCOR", "sing!go", "享溫馨"
-            ],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.033,
+            id: "richart_holiday",
+            plan_name: "假日刷 2%",
+            cap_group: "richart_holiday",
+            categories: ["假日", "節假日", "週末", "六日", "一般", "保費", "LINE Pay"],
+            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
+            base_part_rate: 0.02,
             bonus_rate: 0,
             bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：好饗刷 3.3%（需切換方案；不含餐券/住宿券）",
-            note: "全臺餐飲 / 外送 / 購票 / 指定飯店 / 指定KTV 享 3.3% 回饋",
-            tip_keywords: ["壽司郎"],
-            special_tip: "發票抬頭提醒：巨蛋裡的壽司郎發票是開「壽司郎」而非巨蛋百貨，請務必切換為【好饗刷 3.3%】，不要切大筆刷！"
+            exclusions: ["四大超商", "全家", "7-11", "萊爾富", "OK", "繳稅", "繳費"],
+            cap_text: "方案：假日刷 2%（2026/7/1–2027/12/31，含保費與 LINE Pay）",
+            note: "節假日不限通路（含保費、LINE Pay 綁定）享 2%；排除四大超商與繳稅費"
           },
           {
             id: "richart_dept",
+            plan_name: "大筆刷 3.3%",
             categories: [
-              "百貨", "outlet", "新光三越", "skm pay", "遠東百貨", "遠百", "遠東SOGO", "SOGO",
-              "漢神巨蛋", "巨蛋", "漢神百貨", "漢神", "漢神洲際", "微風", "台北101", "遠東巨城", "巨城",
-              "廣三SOGO", "南紡", "誠品", "京站", "三創", "夢時代", "統一時代", "DREAM PLAZA", "中友",
-              "LaLaport", "三井", "MITSUI OUTLET PARK", "華泰名品城", "SKM Park Outlets",
-              "IKEA", "特力屋", "HOLA", "宜得利", "瑪黑家居", "UNIQLO", "GU", "ZARA", "NET", "lululemon"
+              "百貨", "新光三越", "skm pay", "遠東百貨", "大遠百", "遠東SOGO", "SOGO",
+              "漢神巨蛋", "巨蛋", "漢神百貨", "漢神洲際", "微風", "台北101", "遠東巨城",
+              "廣三SOGO", "南紡購物中心", "誠品生活", "誠品線上", "京站", "三創生活",
+              "夢時代", "統一時代", "DREAM PLAZA", "中友百貨", "LaLaport", "南港LaLaport", "台中LaLaport",
+              "Outlet", "MITSUI OUTLET PARK", "林口Outlet", "台中港Outlet", "台南Outlet", "華泰名品城", "SKM Park Outlets",
+              "IKEA", "特力屋", "HOLA", "宜得利", "瑪黑家居",
+              "UNIQLO", "GU", "ZARA", "NET", "lululemon"
             ],
             payments: ["不限", "實體刷", "Apple Pay"],
             base_part_rate: 0.033,
             bonus_rate: 0,
             bonus_spend_cap: null,
             exclusions: ["壽司郎", "海底撈"],
-            cap_text: "方案：大筆刷 3.3%（指定百貨/Outlet/居家/時尚，需切換方案）",
-            note: "百貨 / Outlet / 居家裝修 / 時尚品味 享 3.3% 回饋"
+            cap_text: "方案：大筆刷 3.3%（百貨 / Outlet / 居家裝修 / 時尚品味）",
+            note: "指定百貨、Outlet、IKEA/特力屋/HOLA/宜得利/瑪黑家居、UNIQLO/GU/ZARA/NET/lululemon 享 3.3%"
+          },
+          {
+            id: "richart_dining",
+            plan_name: "好饗刷 3.3%",
+            categories: [
+              "吃飯", "餐飲", "餐廳", "王品瘋Pay", "王品", "Uber Eats", "foodpanda", "外送",
+              "拓元售票", "KKTIX", "年代售票", "寬宏售票", "OPENTIX", "FunNow",
+              "飯店", "晶華國際酒店集團", "晶華", "雲朗觀光", "雲朗", "台灣萬豪", "萬豪",
+              "煙波國際觀光集團", "煙波", "老爺酒店集團", "老爺", "福華集團", "福華",
+              "漢來飯店事業群", "漢來", "台北君悅酒店", "君悅", "高雄洲際酒店", "洲際",
+              "臺中勤美洲際酒店", "勤美洲際", "礁溪寒沐酒店", "寒沐",
+              "錢櫃", "好樂迪", "ONCOR", "sing!go", "享溫馨", "KTV", "壽司郎", "巨蛋壽司郎"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: ["餐券", "住宿券", "票券"],
+            cap_text: "方案：好饗刷 3.3%（餐飲 / 外送 / 購票 / 指定飯店 / KTV）",
+            note: "全臺餐飲、外送、購票、指定飯店（不含餐券/住宿券）、指定KTV 享 3.3%",
+            tip_keywords: ["壽司郎"],
+            special_tip: "發票抬頭提醒：巨蛋裡的壽司郎發票是開「壽司郎」而非巨蛋百貨，請務必切換為【好饗刷 3.3%】！"
           },
           {
             id: "richart_shuqu",
+            plan_name: "數趣刷 3.3%",
             categories: [
-              "網購", "蝦皮", "momo", "酷澎", "Coupang", "PChome", "淘寶", "Amazon", "東森", "博客來",
-              "Richart Mart", "PayEasy", "iHerb", "SHEIN", "Farfetch", "Olive Young",
-              "線上課程", "知識衛星", "Amazing Talker", "Tutor ABC", "Hahow", "PressPlay",
+              "蝦皮", "momo", "酷澎", "Coupang", "PChome", "淘寶", "Amazon", "東森",
+              "博客來", "Richart Mart", "PayEasy", "iHerb", "SHEIN", "Farfetch", "Olive Young",
+              "知識衛星", "Amazing Talker", "Tutor ABC", "Hahow", "PressPlay",
               "MyCard", "遊戲橘子", "Steam", "PlayStation", "Nintendo", "Netflix", "Disney+",
-              "ChatGPT", "Notion", "Canva", "Perplexity", "Claude", "AI"
+              "ChatGPT", "Notion", "Canva", "Perplexity", "Claude", "AI", "網購"
             ],
             payments: ["不限", "實體刷", "Apple Pay"],
             base_part_rate: 0.033,
             bonus_rate: 0,
             bonus_spend_cap: null,
             exclusions: [],
-            cap_text: "方案：數趣刷 3.3%（網購/課程/遊戲影音/AI服務，需切換方案）",
-            note: "數趣刷指定網購/線上課程/遊戲影音/AI服務 享 3.3% 回饋"
-          },
-          {
-            id: "richart_travel",
-            categories: [
-              "海外", "歐洲", "日本", "韓國", "泰國", "新加坡", "美洲", "旅遊",
-              "SUICA", "ICOCA", "PASMO", "WOWPASS", "AIRSIM", "Grab", "Uber",
-              "中華航空", "長榮航空", "星宇航空", "台灣虎航", "國泰航空", "華信航空", "立榮航空",
-              "樂桃航空", "阿聯酋航空", "亞洲航空", "酷航", "捷星航空", "新加坡航空", "日本航空", "越捷航空", "航空", "機票",
-              "Klook", "KKday", "Agoda", "Booking.com", "Trip.com", "Airbnb", "Hotels.com", "Expedia", "訂房",
-              "雄獅旅遊", "易遊網", "東南旅遊", "可樂旅遊", "長汎假期", "五福旅遊", "喜鴻假期", "易飛旅遊", "燦星旅遊", "旅行社"
-            ],
-            payments: ["不限", "實體刷", "Apple Pay"],
-            base_part_rate: 0.033,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "方案：玩旅刷 3.3%（海外/交通網路/航空/訂房/旅行社，需切換方案）",
-            note: "玩旅刷海外消費/航空/訂房/旅行社 享 3.3% 回饋"
+            cap_text: "方案：數趣刷 3.3%（網購 / 線上課程 / 遊戲影音 / AI服務）",
+            note: "指定網購平台、線上課程、遊戲影音、AI服務 享 3.3%"
           },
           {
             id: "richart_daily",
+            plan_name: "天天刷 3.3%",
             categories: [
-              "日常採買", "全家", "7-11", "711", "萬家福", "樂家康", "大買家", "唐吉軻德", "LOPIA", "智生活",
+              "全家", "7-11", "萬家福", "樂家康", "大買家", "唐吉訶德", "LOPIA", "智生活",
               "臺鐵", "台鐵", "高鐵", "台灣大車隊", "LINEGO", "Yoxi", "Uber", "台灣Bolt", "交通",
-              "加油", "充電", "中油", "全國加油", "全國特急電", "源點", "EVOASIS", "華城", "EVALUE", "USPACE", "Autopass", "車麻吉",
-              "藥妝", "藥局", "寶雅", "康是美", "屈臣氏", "杏一", "大樹藥局", "丁丁藥局", "佑全", "健康人生"
+              "中油直營", "全國加油", "全國特急電", "源點", "EVOASIS", "華城電能", "EVALUE", "USPACE", "Autopass", "車麻吉", "加油",
+              "寶雅", "康是美", "屈臣氏", "杏一醫療", "大樹藥局", "丁丁藥局", "佑全", "健康人生藥局"
             ],
             payments: ["不限", "實體刷", "Apple Pay", "台新 Pay"],
             base_part_rate: 0.033,
             bonus_rate: 0,
             bonus_spend_cap: null,
             exclusions: [],
-            cap_text: "方案：天天刷 3.3%（超商限台新Pay，需切換方案）",
-            note: "天天刷日常採買/通勤交通/加油充電/藥妝藥局 享 3.3% 回饋"
+            cap_text: "方案：天天刷 3.3%（日常採買 / 通勤交通 / 加油充電 / 藥妝藥局）",
+            note: "日常採買（超商限台新Pay）、通勤交通、加油充電、藥妝藥局 享 3.3%"
           },
           {
-            id: "richart_holiday",
-            categories: ["假日", "週末"],
-            payments: ["不限", "實體刷", "Apple Pay", "LINE Pay"],
-            base_part_rate: 0.02,
+            id: "richart_travel",
+            plan_name: "玩旅刷 3.3%",
+            categories: [
+              "海外", "歐洲", "日本", "韓國", "旅遊", "Uber", "Grab", "SUICA", "ICOCA", "PASMO", "WOWPASS", "AIRSIM",
+              "中華航空", "長榮航空", "星宇航空", "台灣虎航", "國泰航空", "華信航空", "立榮航空", "樂桃航空", "阿聯酋", "亞洲航空", "酷航", "捷星", "新加坡航空", "日本航空", "越捷",
+              "Klook", "KKday", "Agoda", "Booking.com", "Trip.com", "Airbnb", "Hotels.com", "Expedia",
+              "雄獅旅遊", "易遊網", "東南旅遊", "可樂旅遊", "長汎假期", "五福旅遊", "喜鴻假期", "易飛旅遊", "燦星旅遊"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
             bonus_rate: 0,
             bonus_spend_cap: null,
-            exclusions: ["全聯"],
-            cap_text: "方案：假日 2%（全聯除外，需切換方案）",
-            note: "假日消費享 2% 回饋（全聯無回饋）"
+            exclusions: [],
+            cap_text: "方案：玩旅刷 3.3%（海外 / 交通網路 / 航空 / 訂房 / 旅行社）",
+            note: "海外消費（含歐洲）、海外交通/網路、航空公司、訂房平台、旅行社 享 3.3%"
+          },
+          {
+            id: "richart_chill_10",
+            plan_name: "Chill刷 歡聚/日常 10%",
+            categories: [
+              "詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔",
+              "gonna", "BRUN不然", "CAFE ACME", "The Antipodean", "貳樓", "樂子", "Fake Sober", "Draft Land",
+              "臺虎精釀", "ABV", "Bar TCRC", "Bar Home", "Phowa", "MOONROCK", "台灣代駕", "Motodomo",
+              "50嵐", "得正", "五桐號", "龜記", "UG TEA", "叮哥茶飲", "CAFE!N", "%Arabica", "COMPOSE COFFEE"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.10,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷 最高 10%（歡聚微醺 / 日常續命）",
+            note: "指定火鍋/燒肉/餐酒館/代駕與手搖咖啡享最高 10%",
+            tip_keywords: ["海底撈"],
+            special_tip: "發票抬頭提醒：若在巨蛋／百貨內吃海底撈，切【Chill刷】最高 10% 會比大筆刷高出很多！"
+          },
+          {
+            id: "richart_chill_5",
+            plan_name: "Chill刷 升級/運動/追星 5%",
+            categories: [
+              "饗饗", "INPARADISE", "NAGOMI",
+              "WEVERSE", "K-MONSTAR", "微樂客", "五大唱片", "仙女樹", "FANME", "NOL",
+              "巴哈姆特", "BOOKWALKER", "Animate", "樂天KOBO", "Readmoo", "Netflix", "Disney+", "愛爾達",
+              "Pinkoi", "好好生醫", "POPCARE", "營養師輕食", "VITABOX", "MYPROTEIN", "UrMart",
+              "Anytime Fitness", "健身工廠", "World Gym", "超核心", "KX PILATES", "虎鐵健身", "17FIT",
+              "Adidas", "New Balance", "PUMA", "Onitsuka Tiger", "Nike", "HOKA", "Salomon", "lululemon"
+            ],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.05,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷 最高 5%（約會/追星/追更/保健/健身/運動）",
+            note: "Chill刷指定約會餐廳、追星、動漫串流、Pinkoi、保健、健身與運動品牌享最高 5%"
+          },
+          {
+            id: "richart_chill_33",
+            plan_name: "Chill刷 數位外掛 3.3%",
+            categories: ["Apple 直營", "Studio A", "DJI", "Insta360", "GoPro", "蝦皮", "淘寶", "酷澎", "Uber Eats"],
+            payments: ["不限", "實體刷", "Apple Pay"],
+            base_part_rate: 0.033,
+            bonus_rate: 0,
+            bonus_spend_cap: null,
+            exclusions: [],
+            cap_text: "方案：Chill刷 最高 3.3%（數位外掛）",
+            note: "Apple 直營、Studio A、DJI、Insta360、GoPro、蝦皮/淘寶/酷澎/Uber Eats 享最高 3.3%"
           }
         ]
       },
@@ -499,14 +663,16 @@
         rules: [
           {
             id: "friday_tue_fri",
-            categories: ["遠傳", "遠傳繳費", "繳費", "Trip.com", "trip", "Klook", "Agoda", "訂房", "旅遊"],
+            plan_name: "週二/五 5%",
+            cap_group: "friday_33333",
+            categories: ["遠傳", "繳費", "Trip.com", "Klook", "Agoda", "訂房", "旅遊"],
             payments: ["不限", "實體刷", "Apple Pay"],
             base_part_rate: 0.01,
             bonus_rate: 0.04,
             bonus_spend_cap: 33333,
             exclusions: [],
             cap_text: "限週二、週五 5%（加碼 4% 上限可刷 33,333 元）",
-            note: "週二/週五刷遠傳繳費、Trip.com、Klook、Agoda 享 5% 回饋"
+            note: "週二/週五刷遠傳繳費、Trip.com、Klook、Agoda 享 5%"
           }
         ]
       },
@@ -517,63 +683,89 @@
         rules: [
           {
             id: "jko_bill",
+            plan_name: "街口繳費 1.15%",
+            cap_group: "jko_bill_2000",
             categories: ["繳費", "水電", "瓦斯", "稅", "規費"],
             payments: ["不限", "街口支付"],
             base_part_rate: 0.0015,
             bonus_rate: 0.01,
             bonus_spend_cap: 2000,
             exclusions: [],
-            cap_text: "繳費加碼 1% 上限可刷 2,000 元（含 0.15% 基礎）",
+            cap_text: "繳費加碼 1% 上限可刷 2,000 元",
             note: "街口繳費享 1.15% 回饋"
           },
           {
-            id: "jko_paypay",
-            categories: ["日本", "PayPay", "日本PayPay"],
-            payments: ["街口支付"],
-            base_part_rate: 0.035,
-            bonus_rate: 0,
-            bonus_spend_cap: null,
-            exclusions: [],
-            cap_text: "指定通路 3.5%（日本 PayPay 限使用街口支付）",
-            note: "日本 PayPay（限街口支付）享 3.5% 回饋"
-          },
-          {
             id: "jko_channels",
-            categories: [
-              "韓國", "Klook", "KKday", "易遊網", "Agoda", "Airbnb", "DJB", "酷遊卡", "旅遊",
-              "高鐵", "Uber", "叫車吧", "台灣快線", "聯通", "USPACE", "俥亭停車", "停車", "交通",
-              "新光三越", "遠東百貨", "遠百", "遠東巨城", "巨城", "LaLaport", "三井", "MITSUI OUTLET PARK", "百貨",
-              "康是美", "美廉社", "聖德科斯", "藥妝", "超市",
-              "Uber Eats", "foodpanda", "foodomo", "外送",
-              "EZTABLE", "85度C", "清心福全", "三商餐飲", "餐飲", "飲料"
-            ],
+            plan_name: "指定通路 3.5%",
+            categories: ["日本", "PayPay", "韓國", "Klook", "KKday", "Agoda", "高鐵", "Uber", "百貨", "大遠百", "新光三越", "外送", "餐飲"],
             payments: ["不限", "實體刷", "Apple Pay", "街口支付"],
             base_part_rate: 0.035,
             bonus_rate: 0,
             bonus_spend_cap: null,
             exclusions: [],
             cap_text: "指定通路 3.5% 回饋",
-            note: "街口卡指定旅遊/交通/百貨/日常/外送/美食通路 3.5% 回饋"
+            note: "街口卡指定旅遊/交通/百貨/日常/外送/美食通路 3.5%"
           }
         ]
       }
     ];
 
     let cards = [];
+    let logs = [];
+    let capSelectedIds = new Set();
+    let logSelectedIds = new Set();
+    let editingCardId = null;
+    let draftRules = [];
 
-    function loadCards() {
-      const saved = localStorage.getItem("my_cc_rules_v8");
-      if (saved) {
-        try { cards = JSON.parse(saved); } catch (e) { cards = DEFAULT_CARDS; }
-      } else {
-        cards = DEFAULT_CARDS;
+    function getCurrentMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 1800);
+    }
+
+    function loadData() {
+      const savedCards = localStorage.getItem(STORAGE_CARDS_KEY);
+      try { cards = savedCards ? JSON.parse(savedCards) : structuredClone(DEFAULT_CARDS); } catch (e) { cards = structuredClone(DEFAULT_CARDS); }
+
+      const savedLogs = localStorage.getItem(STORAGE_LOGS_KEY);
+      try { logs = savedLogs ? JSON.parse(savedLogs) : []; } catch (e) { logs = []; }
+
+      if (!capSelectedIds.size && cards.length) {
+        const availableCapIds = DEFAULT_CAP_SELECTED_IDS.filter(id => cards.some(c => c.card_id === id));
+        capSelectedIds = new Set(availableCapIds.length ? availableCapIds : cards.map(c => c.card_id));
       }
-      document.getElementById("jsonEditor").value = JSON.stringify(cards, null, 2);
+      if (!logSelectedIds.size && cards.length) logSelectedIds = new Set(cards.map(c => c.card_id));
+
+      document.getElementById("monthLabel").textContent = `本月：${getCurrentMonthKey()}`;
       renderQuickChips();
+      initLedgerSelectors();
+      renderAddCardTab();
+      renderLedgerUI();
+    }
+
+    function getMonthLogs() {
+      const mk = getCurrentMonthKey();
+      return logs.filter(l => l.month === mk);
+    }
+
+    function getRuleCapKey(cardId, rule) {
+      return `${cardId}::${rule.cap_group || rule.id}`;
+    }
+
+    function getSpentForCapKey(capKey, cardId = null) {
+      return getMonthLogs()
+        .filter(l => l.capKey === capKey || (!l.capKey && cardId && l.cardId === cardId))
+        .reduce((sum, l) => sum + Number(l.amount || 0), 0);
     }
 
     function renderQuickChips() {
-      const tags = ["巨蛋吃飯", "ChatGPT", "寶雅", "SUICA", "KTV", "全盈+PAY", "壽司郎", "海底撈", "高鐵", "全支付"];
+      const tags = ["大遠百", "新光三越", "漢來", "洲際", "假日", "Steam", "ChatGPT", "壽司郎", "海底撈"];
       const container = document.getElementById("quickChips");
       container.innerHTML = "";
       tags.forEach(tag => {
@@ -582,11 +774,6 @@
         btn.textContent = tag;
         btn.onclick = () => {
           document.getElementById("categoryInput").value = tag;
-          if (tag === "全支付") {
-            document.getElementById("paymentInput").value = "全支付";
-          } else if (tag === "全盈+PAY") {
-            document.getElementById("paymentInput").value = "全盈+PAY";
-          }
           calculate();
         };
         container.appendChild(btn);
@@ -601,9 +788,8 @@
     function renderAskBox(keyword) {
       const box = document.getElementById("askBoxContainer");
       if (!keyword) { box.innerHTML = ""; return; }
-
       const isDeptOrDining = (keyword.includes("巨蛋") || keyword.includes("百貨") || keyword.includes("漢神")) &&
-                             (keyword.includes("吃飯") || keyword.includes("餐") || keyword.includes("食") || keyword === "巨蛋" || keyword === "漢神巨蛋");
+        (keyword.includes("吃飯") || keyword.includes("餐") || keyword.includes("食") || keyword === "巨蛋" || keyword === "漢神巨蛋");
       const alreadySpecific = keyword.includes("壽司郎") || keyword.includes("海底撈") || keyword.includes("漢神巨蛋(一般)");
 
       if (isDeptOrDining && !alreadySpecific) {
@@ -622,7 +808,8 @@
     }
 
     function calculate() {
-      const keyword = document.getElementById("categoryInput").value.trim().toLowerCase();
+      const rawKeyword = document.getElementById("categoryInput").value.trim();
+      const keyword = rawKeyword.toLowerCase();
       const payment = document.getElementById("paymentInput").value;
       const amount = Math.max(0, Number(document.getElementById("amountInput").value) || 0);
       const modeHint = document.getElementById("modeHint");
@@ -630,111 +817,642 @@
       renderAskBox(keyword);
 
       if (!keyword && payment === "不限") {
-        modeHint.innerHTML = `<div class="hint-box">💡 未輸入消費類別且未指定支付方式，目前顯示各卡「一般消費基礎回饋」排序。</div>`;
-      } else if (!keyword && payment !== "不限") {
-        modeHint.innerHTML = `<div class="hint-box">💡 目前僅依支付方式「<strong>${payment}</strong>」篩選一般通路最高回饋（不包含特定商家加碼）。</div>`;
+        modeHint.innerHTML = `<div class="hint-box">💡 未填類別且支付方式「不限」：已優先排序有<strong>全支付 / LINE Pay / 台新 Pay</strong>加碼的方案。</div>`;
+      } else if (payment !== "不限" && keyword) {
+        modeHint.innerHTML = `<div class="hint-box">💡 支付方式「<strong>${payment}</strong>」優先於場地；同卡不同方案會各自獨立列出。</div>`;
       } else {
         modeHint.innerHTML = "";
       }
 
-      const results = cards.map(card => {
-        let bestReward = Math.floor(amount * card.base_rate);
-        let matchedNote = `一般消費基礎回饋 ${(card.base_rate * 100).toFixed(1)}%`;
-        let capText = "無加碼上限（基礎回饋）";
-        let capWarning = "";
-        let specialTip = "";
+      const entries = [];
+
+      cards.forEach(card => {
+        const matchedEntries = [];
 
         card.rules.forEach(rule => {
           const isExcluded = keyword && rule.exclusions && rule.exclusions.some(ex => keyword.includes(ex.toLowerCase()));
           if (isExcluded) return;
 
-          if (!keyword && payment === "不限") return;
+          const hasExplicitPayment = payment !== "不限" && rule.payments && rule.payments.includes(payment) && !rule.payments.includes("不限");
+          const isGeneralPayment = rule.general_payment === true;
 
           let catMatch = false;
           let payMatch = false;
-          if (!keyword && payment !== "不限") {
-            catMatch = rule.general_payment === true;
+          let hits = [];
+
+          if (!keyword && payment === "不限") {
+            catMatch = isGeneralPayment;
+            payMatch = catMatch;
+          } else if (!keyword && payment !== "不限") {
+            catMatch = isGeneralPayment || hasExplicitPayment;
             payMatch = rule.payments.includes(payment);
           } else {
-            catMatch = rule.categories.some(c => c.toLowerCase().includes(keyword) || keyword.includes(c.toLowerCase()));
-            payMatch = payment === "不限" || rule.payments.includes("不限") || rule.payments.includes(payment);
+            hits = (rule.categories || []).filter(c => c.toLowerCase().includes(keyword) || keyword.includes(c.toLowerCase()));
+            catMatch = hits.length > 0;
+            payMatch = payment === "不限" || (rule.payments || []).includes("不限") || (rule.payments || []).includes(payment);
           }
 
-          if (catMatch && payMatch) {
-            const baseReward = Math.floor(amount * rule.base_part_rate);
-            const eligibleBonusSpend = rule.bonus_spend_cap ? Math.min(amount, rule.bonus_spend_cap) : amount;
-            const bonusReward = Math.floor(eligibleBonusSpend * rule.bonus_rate);
-            const totalReward = baseReward + bonusReward;
+          if (!catMatch || !payMatch) return;
 
-            if (totalReward > bestReward) {
-              bestReward = totalReward;
-              matchedNote = rule.note;
-              capText = rule.cap_text;
-              if (rule.bonus_spend_cap && amount > rule.bonus_spend_cap) {
-                capWarning = `⚠ 單筆金額超過加碼上限 ${rule.bonus_spend_cap.toLocaleString()} 元，超出部分僅以基礎 ${(rule.base_part_rate * 100).toFixed(1)}% 計算`;
-              } else {
-                capWarning = "";
-              }
-              if (rule.special_tip && keyword && rule.tip_keywords && rule.tip_keywords.some(tk => keyword.includes(tk.toLowerCase()))) {
-                specialTip = rule.special_tip;
-              } else {
-                specialTip = "";
-              }
+          const capKey = getRuleCapKey(card.card_id, rule);
+          const spentSoFar = getSpentForCapKey(capKey, card.card_id);
+          let totalReward = 0;
+          let alertHtml = "";
+
+          if (rule.bonus_spend_cap) {
+            const remainingCap = Math.max(0, rule.bonus_spend_cap - spentSoFar);
+            const eligibleBonus = Math.min(amount, remainingCap);
+            const overSpend = Math.max(0, amount - eligibleBonus);
+            totalReward = Math.floor(amount * rule.base_part_rate) +
+              Math.floor(eligibleBonus * rule.bonus_rate) +
+              Math.floor(overSpend * card.base_rate);
+
+            if (spentSoFar >= rule.bonus_spend_cap) {
+              alertHtml = `<div class="alert-box alert-over">⛔ 本月已達加碼上限（已刷 ${spentSoFar.toLocaleString()} / ${rule.bonus_spend_cap.toLocaleString()} 元），後續改以基礎回饋估算。</div>`;
+            } else if (spentSoFar + amount > rule.bonus_spend_cap) {
+              alertHtml = `<div class="alert-box alert-warn">⚠ 加上本筆將超標！剩餘可加碼 ${remainingCap.toLocaleString()} 元（已刷 ${spentSoFar.toLocaleString()} / ${rule.bonus_spend_cap.toLocaleString()} 元）。</div>`;
             }
+          } else {
+            totalReward = Math.floor(amount * rule.base_part_rate);
           }
+
+          const priority = hasExplicitPayment ? 2 : (hits.length > 0 ? 1 : 0);
+          const effectiveRate = amount > 0 ? ((totalReward / amount) * 100).toFixed(2) : "0.00";
+          const specialTip = (rule.special_tip && keyword && rule.tip_keywords && rule.tip_keywords.some(tk => keyword.includes(tk.toLowerCase())))
+            ? rule.special_tip : "";
+
+          const matchSummary = rawKeyword
+            ? (hits.length
+                ? `命中類別：<strong>${rawKeyword}</strong>（對應：${hits.slice(0, 4).join("、")}）`
+                : `符合支付方式：<strong>${payment}</strong>`)
+            : "";
+
+          matchedEntries.push({
+            cardId: card.card_id,
+            name: card.name,
+            planName: rule.plan_name || rule.id,
+            reward: totalReward,
+            rateText: effectiveRate,
+            priority,
+            note: rule.note,
+            capText: rule.cap_text,
+            matchSummary,
+            alertHtml,
+            specialTip,
+            ruleId: rule.id,
+            capKey,
+            suggestedPayment: (!keyword && payment === "不限" && rule.payments && rule.payments.length) ? rule.payments.join(" / ") : "",
+            amount
+          });
         });
 
-        const effectiveRate = amount > 0 ? ((bestReward / amount) * 100).toFixed(2) : "0.00";
-        return { name: card.name, reward: bestReward, rateText: effectiveRate, note: matchedNote, capText, capWarning, specialTip };
+        if (matchedEntries.length) {
+          entries.push(...matchedEntries);
+        } else {
+          const baseReward = Math.floor(amount * card.base_rate);
+          entries.push({
+            cardId: card.card_id,
+            name: card.name,
+            planName: "一般基礎回饋",
+            reward: baseReward,
+            rateText: amount > 0 ? ((baseReward / amount) * 100).toFixed(2) : "0.00",
+            priority: -1,
+            note: `一般消費基礎回饋 ${(card.base_rate * 100).toFixed(1)}%`,
+            capText: "無加碼上限（基礎回饋）",
+            matchSummary: rawKeyword ? `未命中加碼類別「<strong>${rawKeyword}</strong>」，套用基礎回饋` : "",
+            alertHtml: "",
+            specialTip: "",
+            ruleId: "__base__",
+            capKey: `${card.card_id}::__base__`,
+            suggestedPayment: "",
+            amount
+          });
+        }
       });
 
-      results.sort((a, b) => b.reward - a.reward);
+      entries.sort((a, b) => (b.reward - a.reward) || (b.priority - a.priority));
+
       const container = document.getElementById("resultsContainer");
-      container.innerHTML = results.map((r, i) => `
-        <div class="result-card ${i === 0 ? 'best' : ''}">
-          <div class="result-header">
-            <span class="card-name">${r.name}</span>
-            ${i === 0 ? '<span class="badge">最高回饋</span>' : ''}
+      container.innerHTML = entries.map((r, i) => {
+        const payPill = r.suggestedPayment ? `<span class="pay-badge">建議 ${r.suggestedPayment}</span>` : "";
+        return `
+          <div class="result-card ${i === 0 ? 'best' : ''}">
+            <div class="result-header">
+              <div>
+                <span class="card-name">${r.name}</span>
+                <span class="plan-sub"> · ${r.planName}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                ${payPill}
+                ${i === 0 ? '<span class="badge">最高回饋</span>' : ''}
+                <button class="btn-sm" onclick="quickLog('${r.cardId}','${r.ruleId}','${r.capKey}',${r.amount},'${(r.planName || '').replace(/'/g, '')}')">＋記本月</button>
+              </div>
+            </div>
+            <div class="reward-amount">預估回饋 $${r.reward} 元 <span style="font-size:0.85rem;color:#475569;font-weight:500;">(實質約 ${r.rateText}%)</span></div>
+            <div class="cap-tag">📌 ${r.capText}</div>
+            ${r.matchSummary ? `<div class="match-line">${r.matchSummary}</div>` : ''}
+            <div class="meta" style="margin-top:6px;">${r.note}</div>
+            ${r.specialTip ? `<div class="special-tip">💡 ${r.specialTip}</div>` : ''}
+            ${r.alertHtml}
+          </div>`;
+      }).join("");
+    }
+
+    function initLedgerSelectors() {
+      const sel = document.getElementById("logCardSelect");
+      const prev = sel.value;
+      sel.innerHTML = cards.map(c => `<option value="${c.card_id}">${c.name}</option>`).join("");
+      if (prev && cards.some(c => c.card_id === prev)) sel.value = prev;
+      renderLogRuleOptions();
+      renderCardChips("cap");
+      renderCardChips("log");
+    }
+
+    function renderCardChips(mode) {
+      const set = mode === "cap" ? capSelectedIds : logSelectedIds;
+      const box = document.getElementById(mode === "cap" ? "capCardChips" : "logCardChips");
+      box.innerHTML = cards.map(c => {
+        const active = set.has(c.card_id);
+        return `<button class="chip ${active ? 'selected' : ''}" onclick="toggleCardChip('${mode}','${c.card_id}')">${active ? '✓ ' : ''}${c.name}</button>`;
+      }).join("");
+    }
+
+    function toggleCardChip(mode, cardId) {
+      const set = mode === "cap" ? capSelectedIds : logSelectedIds;
+      if (set.has(cardId)) set.delete(cardId);
+      else set.add(cardId);
+      renderCardChips(mode);
+      renderLedgerUI();
+    }
+
+    function selectAllCards(mode, all) {
+      if (mode === "cap") capSelectedIds = all ? new Set(cards.map(c => c.card_id)) : new Set();
+      else logSelectedIds = all ? new Set(cards.map(c => c.card_id)) : new Set();
+      renderCardChips(mode);
+      renderLedgerUI();
+    }
+
+    function onLogCardChange() {
+      renderLogRuleOptions();
+      renderLedgerPreview();
+    }
+
+    function renderLogRuleOptions() {
+      const cardId = document.getElementById("logCardSelect").value;
+      const card = cards.find(c => c.card_id === cardId);
+      const sel = document.getElementById("logRuleSelect");
+      if (!card) return;
+      const opts = card.rules.map(r => {
+        const capKey = getRuleCapKey(card.card_id, r);
+        const capLabel = r.bonus_spend_cap ? `（上限 ${r.bonus_spend_cap.toLocaleString()} 元）` : "（無上限）";
+        return `<option value="${r.id}|${capKey}">${r.plan_name || r.note.slice(0, 20)} ${capLabel}</option>`;
+      });
+      opts.push(`<option value="__base__|${card.card_id}::__base__">一般基礎消費（無加碼上限）</option>`);
+      sel.innerHTML = opts.join("");
+      renderLedgerPreview();
+    }
+
+    function renderLedgerPreview() {
+      const cardId = document.getElementById("logCardSelect").value;
+      const card = cards.find(c => c.card_id === cardId);
+      const rawVal = document.getElementById("logRuleSelect").value || "";
+      const [ruleId, capKey] = rawVal.split("|");
+      const inputAmt = Math.max(0, Number(document.getElementById("logAmountInput").value) || 0);
+      const box = document.getElementById("ledgerPreviewBox");
+      if (!card) return;
+
+      const rule = card.rules.find(r => r.id === ruleId);
+      if (!rule || !rule.bonus_spend_cap) {
+        const cardSpent = getMonthLogs().filter(l => l.cardId === cardId).reduce((s, l) => s + Number(l.amount || 0), 0);
+        box.innerHTML = `<strong>${card.name}</strong> 本月已刷 <strong>$${cardSpent.toLocaleString()}</strong> 元 → 加上本筆後 <strong>$${(cardSpent + inputAmt).toLocaleString()}</strong> 元（此規則無加碼上限）`;
+        return;
+      }
+
+      const spent = getSpentForCapKey(capKey, cardId);
+      const after = spent + inputAmt;
+      const cap = rule.bonus_spend_cap;
+      const statusText = after > cap
+        ? `<span class="over-text">⚠ 超過上限 ${(after - cap).toLocaleString()} 元</span>`
+        : `剩餘可加碼 ${(cap - after).toLocaleString()} 元`;
+
+      box.innerHTML = `加碼池累計：<strong>$${spent.toLocaleString()}</strong> → 加上本筆後 <strong>$${after.toLocaleString()}</strong> / $${cap.toLocaleString()} 元（${statusText}）`;
+    }
+
+    function quickLog(cardId, ruleId, capKey, amount, planName = "") {
+      if (!amount || amount <= 0) return showToast("請先輸入消費金額");
+      const kw = document.getElementById("categoryInput").value.trim();
+      const pay = document.getElementById("paymentInput").value;
+      const note = [kw, planName, pay !== "不限" ? pay : ""].filter(Boolean).join(" · ") || "快速記帳";
+      logs.unshift({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        month: getCurrentMonthKey(),
+        cardId,
+        ruleId,
+        capKey,
+        amount: Number(amount),
+        note,
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+      capSelectedIds.add(cardId);
+      logSelectedIds.add(cardId);
+      renderCardChips("cap");
+      renderCardChips("log");
+      renderLedgerUI();
+      calculate();
+      showToast(`已記帳 $${Number(amount).toLocaleString()} 元`);
+    }
+
+    function addLedgerEntry() {
+      const cardId = document.getElementById("logCardSelect").value;
+      const rawVal = document.getElementById("logRuleSelect").value || "";
+      const [ruleId, capKey] = rawVal.split("|");
+      const amount = Math.max(0, Number(document.getElementById("logAmountInput").value) || 0);
+      const note = document.getElementById("logNoteInput").value.trim();
+      if (amount <= 0) return alert("請輸入大於 0 的金額");
+
+      logs.unshift({
+        id: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        month: getCurrentMonthKey(),
+        cardId,
+        ruleId,
+        capKey: capKey || `${cardId}::__base__`,
+        amount,
+        note: note || "刷卡消費",
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+      document.getElementById("logNoteInput").value = "";
+      capSelectedIds.add(cardId);
+      logSelectedIds.add(cardId);
+      renderCardChips("cap");
+      renderCardChips("log");
+      renderLedgerUI();
+      calculate();
+      showToast("已新增本月記帳並更新累計");
+    }
+
+    function deleteLog(id) {
+      logs = logs.filter(l => l.id !== id);
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+      renderLedgerUI();
+      calculate();
+    }
+
+    function clearCurrentMonthLogs() {
+      const mk = getCurrentMonthKey();
+      if (!confirm(`確定要清除 ${mk} 的所有記帳紀錄嗎？`)) return;
+      logs = logs.filter(l => l.month !== mk);
+      localStorage.setItem(STORAGE_LOGS_KEY, JSON.stringify(logs));
+      renderLedgerUI();
+      calculate();
+    }
+
+    function renderLedgerUI() {
+      renderLedgerPreview();
+
+      const capCards = cards.filter(c => capSelectedIds.has(c.card_id));
+      const capEl = document.getElementById("capCardsDetail");
+      if (!capCards.length) {
+        capEl.innerHTML = `<div class="meta">尚未勾選卡片查看累計與上限。</div>`;
+      } else {
+        capEl.innerHTML = capCards.map(card => {
+          const cardMonthSpent = getMonthLogs()
+            .filter(l => l.cardId === card.card_id)
+            .reduce((s, l) => s + Number(l.amount || 0), 0);
+
+          const seenCapKeys = new Set();
+          const capBlocks = [];
+          card.rules.forEach(rule => {
+            if (!rule.bonus_spend_cap) return;
+            const capKey = getRuleCapKey(card.card_id, rule);
+            if (seenCapKeys.has(capKey)) return;
+            seenCapKeys.add(capKey);
+
+            const spent = getSpentForCapKey(capKey, card.card_id);
+            const pct = Math.min(100, Math.round((spent / rule.bonus_spend_cap) * 100));
+            const isOver = spent >= rule.bonus_spend_cap;
+            const cls = isOver ? "over" : (pct >= 80 ? "warn" : "");
+
+            capBlocks.push(`
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>${rule.plan_name || rule.cap_text.split("（")[0]}</span>
+                  <span class="${isOver ? 'over-text' : ''}">${isOver ? '已達上限' : `剩餘 ${(rule.bonus_spend_cap - spent).toLocaleString()} 元`}</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill ${cls}" style="width:${pct}%"></div></div>
+                <div class="meta" style="margin-top:2px;">已刷 ${spent.toLocaleString()} / ${rule.bonus_spend_cap.toLocaleString()} 元（${pct}%）</div>
+              </div>`);
+          });
+
+          return `
+            <div class="result-card" style="margin-bottom:10px;">
+              <div class="result-header">
+                <span class="card-name">${card.name}</span>
+                <span class="badge">本月累計 $${cardMonthSpent.toLocaleString()}</span>
+              </div>
+              ${capBlocks.length ? capBlocks.join("") : `<div class="meta">此卡設定的加碼規則無固定封頂上限。</div>`}
+            </div>`;
+        }).join("");
+      }
+
+      const filteredLogs = getMonthLogs().filter(l => logSelectedIds.has(l.cardId));
+      document.getElementById("logCountLabel").textContent = `共 ${filteredLogs.length} 筆`;
+
+      const listEl = document.getElementById("ledgerListContainer");
+      if (!logSelectedIds.size) {
+        listEl.innerHTML = `<div class="meta">尚未勾選卡片查看明細。</div>`;
+        return;
+      }
+      if (!filteredLogs.length) {
+        listEl.innerHTML = `<div class="meta">勾選的卡片本月尚無刷卡紀錄。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filteredLogs.map(l => {
+        const card = cards.find(c => c.card_id === l.cardId);
+        const cardName = card ? card.name : l.cardId;
+        return `
+          <div class="log-item">
+            <div>
+              <div style="font-weight:700;font-size:0.92rem;">${cardName} · $${Number(l.amount).toLocaleString()}</div>
+              <div class="meta">${l.note} · ${l.month}</div>
+            </div>
+            <button class="del-btn" onclick="deleteLog('${l.id}')">刪除</button>
+          </div>`;
+      }).join("");
+    }
+
+    function renderAddCardTab() {
+      const sel = document.getElementById("targetCardMode");
+      sel.innerHTML = `<option value="__new__">＋ 建立新卡片</option>` +
+        cards.map(c => `<option value="${c.card_id}">加規則到：${c.name}</option>`).join("");
+      toggleNewCardFields();
+
+      document.getElementById("cardSummaryList").innerHTML = cards.map(c => `
+        <div class="log-item">
+          <div>
+            <div style="font-weight:700;font-size:0.92rem;">${c.name}</div>
+            <div class="meta">基礎 ${(c.base_rate * 100).toFixed(1)}% · ${c.rules.length} 條規則</div>
           </div>
-          <div class="reward-amount">預估回饋 $${r.reward} 元 <span style="font-size:0.85rem;color:#475569;font-weight:500;">(實質約 ${r.rateText}%)</span></div>
-          <div class="cap-tag">📌 ${r.capText}</div>
-          <div class="meta" style="margin-top:6px;">${r.note}</div>
-          ${r.specialTip ? `<div class="special-tip">💡 ${r.specialTip}</div>` : ''}
-          ${r.capWarning ? `<div class="meta warn" style="margin-top:4px;">${r.capWarning}</div>` : ''}
-        </div>
-      `).join("");
+          <button class="btn-sm" onclick="openCardEditor('${c.card_id}')">查看／編輯</button>
+        </div>`).join("");
+    }
+
+    function openCardEditor(cardId) {
+      const card = cards.find(c => c.card_id === cardId);
+      if (!card) return;
+      editingCardId = cardId;
+      draftRules = structuredClone(card.rules || []);
+      document.getElementById("cardEditorPanel").classList.remove("hidden");
+      document.getElementById("editingCardTitle").textContent = `編輯：${card.name}`;
+      document.getElementById("editCardName").value = card.name;
+      document.getElementById("editCardBaseRate").value = (card.base_rate * 100).toFixed(1);
+      renderEditRulesPanel();
+    }
+
+    function renderEditRulesPanel() {
+      const box = document.getElementById("editRulesContainer");
+      box.innerHTML = draftRules.map((r, i) => {
+        const totalPct = ((r.bonus_spend_cap ? (r.base_part_rate + r.bonus_rate) : r.base_part_rate) * 100).toFixed(1);
+        const payChecks = ALL_PAYMENTS.map(p => {
+          const checked = (r.payments || []).includes(p) ? "checked" : "";
+          return `<label class="check-pill"><input type="checkbox" ${checked} onchange="toggleDraftPayment(${i},'${p}',this.checked)" /> ${p}</label>`;
+        }).join("");
+
+        return `
+          <div class="rule-editor-card">
+            <div class="rule-editor-head">
+              <strong>規則 #${i + 1}</strong>
+              <button class="del-btn" onclick="removeDraftRule(${i})">刪除規則</button>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>方案名稱</label>
+                <input type="text" value="${r.plan_name || ""}" oninput="draftRules[${i}].plan_name=this.value" />
+              </div>
+              <div class="field">
+                <label>回饋率（%）</label>
+                <input type="number" step="0.1" value="${totalPct}" oninput="updateDraftRate(${i}, this.value)" />
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field">
+                <label>加碼刷卡上限（元，無上限留空）</label>
+                <input type="number" value="${r.bonus_spend_cap || ""}" oninput="updateDraftCap(${i}, this.value)" />
+              </div>
+              <div class="field">
+                <label>排除關鍵字（逗號分隔）</label>
+                <input type="text" value="${(r.exclusions || []).join(", ")}" oninput="draftRules[${i}].exclusions=splitKeywords(this.value)" />
+              </div>
+            </div>
+            <div class="field">
+              <label>適用支付方式</label>
+              <div class="check-row">${payChecks}</div>
+            </div>
+            <div class="field">
+              <label>適用類別／商家關鍵字（逗號分隔）</label>
+              <input type="text" value="${(r.categories || []).join(", ")}" oninput="draftRules[${i}].categories=splitKeywords(this.value)" />
+            </div>
+            <div class="field" style="margin-bottom:0;">
+              <label>說明 / 備註</label>
+              <input type="text" value="${r.note || ""}" oninput="draftRules[${i}].note=this.value" />
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function splitKeywords(str) {
+      return str.split(/[,，、\n]+/).map(s => s.trim()).filter(Boolean);
+    }
+
+    function toggleDraftPayment(idx, payment, checked) {
+      const list = new Set(draftRules[idx].payments || []);
+      if (checked) list.add(payment);
+      else list.delete(payment);
+      draftRules[idx].payments = Array.from(list);
+    }
+
+    function updateDraftRate(idx, val) {
+      const rate = Math.max(0, Number(val) || 0) / 100;
+      const baseRate = Math.max(0, Number(document.getElementById("editCardBaseRate").value) || 0) / 100;
+      if (draftRules[idx].bonus_spend_cap) {
+        draftRules[idx].base_part_rate = baseRate;
+        draftRules[idx].bonus_rate = Math.max(0, rate - baseRate);
+      } else {
+        draftRules[idx].base_part_rate = rate;
+        draftRules[idx].bonus_rate = 0;
+      }
+    }
+
+    function updateDraftCap(idx, val) {
+      const cap = Number(val);
+      draftRules[idx].bonus_spend_cap = cap > 0 ? cap : null;
+      const baseRate = Math.max(0, Number(document.getElementById("editCardBaseRate").value) || 0) / 100;
+      if (draftRules[idx].bonus_spend_cap) {
+        const total = draftRules[idx].base_part_rate + (draftRules[idx].bonus_rate || 0);
+        draftRules[idx].base_part_rate = baseRate;
+        draftRules[idx].bonus_rate = Math.max(0, total - baseRate);
+        draftRules[idx].cap_text = `加碼上限可刷 ${cap.toLocaleString()} 元`;
+      } else {
+        draftRules[idx].bonus_rate = 0;
+        draftRules[idx].cap_text = `方案回饋 ${(draftRules[idx].base_part_rate * 100).toFixed(1)}%`;
+      }
+    }
+
+    function addRuleRowToEditor() {
+      const baseRate = Math.max(0, Number(document.getElementById("editCardBaseRate").value) || 0) / 100;
+      draftRules.push({
+        id: "rule_" + Date.now(),
+        plan_name: "新方案",
+        categories: ["一般"],
+        payments: ["不限"],
+        base_part_rate: baseRate,
+        bonus_rate: 0,
+        bonus_spend_cap: null,
+        exclusions: [],
+        cap_text: `方案回饋 ${(baseRate * 100).toFixed(1)}%`,
+        note: "自訂規則"
+      });
+      renderEditRulesPanel();
+    }
+
+    function removeDraftRule(idx) {
+      draftRules.splice(idx, 1);
+      renderEditRulesPanel();
+    }
+
+    function closeCardEditor() {
+      editingCardId = null;
+      draftRules = [];
+      document.getElementById("cardEditorPanel").classList.add("hidden");
+    }
+
+    function saveEditedCardPanel() {
+      if (!editingCardId) return;
+      const name = document.getElementById("editCardName").value.trim();
+      if (!name) return alert("請輸入卡片名稱");
+      const baseRate = Math.max(0, Number(document.getElementById("editCardBaseRate").value) || 0) / 100;
+
+      const idx = cards.findIndex(c => c.card_id === editingCardId);
+      if (idx === -1) return;
+
+      cards[idx] = {
+        ...cards[idx],
+        name,
+        base_rate: baseRate,
+        rules: draftRules.map(r => ({
+          ...r,
+          payments: r.payments && r.payments.length ? r.payments : ["不限"],
+          cap_text: r.bonus_spend_cap
+            ? (r.cap_text || `加碼上限可刷 ${r.bonus_spend_cap.toLocaleString()} 元`)
+            : `方案回饋 ${(r.base_part_rate * 100).toFixed(1)}%`
+        }))
+      };
+
+      localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
+      initLedgerSelectors();
+      renderAddCardTab();
+      renderLedgerUI();
+      calculate();
+      showToast("已儲存卡片規則");
+    }
+
+    function toggleNewCardFields() {
+      const isNew = document.getElementById("targetCardMode").value === "__new__";
+      document.getElementById("newCardFields").classList.toggle("hidden", !isNew);
+    }
+
+    function submitNewCardOrRule() {
+      const mode = document.getElementById("targetCardMode").value;
+      const totalRate = Math.max(0, Number(document.getElementById("ruleTotalRate").value) || 0) / 100;
+      const capVal = Number(document.getElementById("ruleCap").value);
+      const cap = capVal > 0 ? capVal : null;
+      const payments = Array.from(document.querySelectorAll("#rulePaymentChecks input:checked")).map(el => el.value);
+      const cats = splitKeywords(document.getElementById("ruleCategories").value);
+      const note = document.getElementById("ruleNote").value.trim() || `自訂規則 ${(totalRate * 100).toFixed(1)}%`;
+
+      if (!cats.length) return alert("請至少輸入一個適用類別或商家關鍵字");
+
+      let targetCard;
+      if (mode === "__new__") {
+        const name = document.getElementById("newCardName").value.trim();
+        if (!name) return alert("請輸入新卡片名稱");
+        const baseRate = Math.max(0, Number(document.getElementById("newCardBaseRate").value) || 0) / 100;
+        targetCard = {
+          card_id: "custom_" + Date.now(),
+          name,
+          base_rate: baseRate,
+          rules: []
+        };
+        cards.push(targetCard);
+        capSelectedIds.add(targetCard.card_id);
+        logSelectedIds.add(targetCard.card_id);
+      } else {
+        targetCard = cards.find(c => c.card_id === mode);
+        if (!targetCard) return;
+      }
+
+      const ruleId = "custom_rule_" + Date.now();
+      const bonusRate = cap ? Math.max(0, totalRate - targetCard.base_rate) : 0;
+      targetCard.rules.push({
+        id: ruleId,
+        plan_name: note.slice(0, 18),
+        cap_group: cap ? `${targetCard.card_id}_${ruleId}` : undefined,
+        general_payment: payments.includes("LINE Pay") || payments.includes("全支付") || payments.includes("台新 Pay"),
+        categories: cats,
+        payments: payments.length ? payments : ["不限"],
+        base_part_rate: cap ? targetCard.base_rate : totalRate,
+        bonus_rate: bonusRate,
+        bonus_spend_cap: cap,
+        exclusions: [],
+        cap_text: cap ? `加碼上限可刷 ${cap.toLocaleString()} 元` : `方案回饋 ${(totalRate * 100).toFixed(1)}%`,
+        note
+      });
+
+      localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
+      document.getElementById("newCardName").value = "";
+      document.getElementById("ruleCategories").value = "";
+      document.getElementById("ruleNote").value = "";
+      document.getElementById("ruleCap").value = "";
+
+      initLedgerSelectors();
+      renderAddCardTab();
+      renderLedgerUI();
+      calculate();
+      showToast("已儲存卡片與規則");
+    }
+
+    function resetCardsToDefault() {
+      if (!confirm("確定要還原為預設卡片規則嗎？（不會清除本月記帳）")) return;
+      cards = structuredClone(DEFAULT_CARDS);
+      localStorage.setItem(STORAGE_CARDS_KEY, JSON.stringify(cards));
+      capSelectedIds = new Set(DEFAULT_CAP_SELECTED_IDS.filter(id => cards.some(c => c.card_id === id)));
+      logSelectedIds = new Set(cards.map(c => c.card_id));
+      closeCardEditor();
+      initLedgerSelectors();
+      renderAddCardTab();
+      renderLedgerUI();
+      calculate();
+      showToast("已還原預設卡片");
     }
 
     function switchTab(tab) {
       document.getElementById("tab-query").classList.toggle("hidden", tab !== "query");
-      document.getElementById("tab-config").classList.toggle("hidden", tab !== "config");
-      document.querySelectorAll(".tab-btn").forEach((btn, idx) => {
-        btn.classList.toggle("active", (tab === "query" && idx === 0) || (tab === "config" && idx === 1));
-      });
-    }
-
-    function saveConfig() {
-      try {
-        const parsed = JSON.parse(document.getElementById("jsonEditor").value);
-        if (!Array.isArray(parsed)) throw new Error("必須是陣列格式");
-        cards = parsed;
-        localStorage.setItem("my_cc_rules_v8", JSON.stringify(cards));
-        switchTab("query");
-        calculate();
-      } catch (e) {
-        alert("JSON 格式有誤，請檢查括號與逗號：" + e.message);
+      document.getElementById("tab-ledger").classList.toggle("hidden", tab !== "ledger");
+      document.getElementById("tab-addcard").classList.toggle("hidden", tab !== "addcard");
+      const btns = document.querySelectorAll(".tab-btn");
+      btns[0].classList.toggle("active", tab === "query");
+      btns[1].classList.toggle("active", tab === "ledger");
+      btns[2].classList.toggle("active", tab === "addcard");
+      if (tab === "ledger") {
+        initLedgerSelectors();
+        renderLedgerUI();
       }
+      if (tab === "addcard") renderAddCardTab();
     }
 
-    function resetConfig() {
-      if (confirm("確定要還原為預設（永豐＋星展＋台新完整Richart）嗎？")) {
-        localStorage.removeItem("my_cc_rules_v8");
-        loadCards();
-        calculate();
-      }
-    }
-
-    loadCards();
+    loadData();
     calculate();
   </script>
 </body>
